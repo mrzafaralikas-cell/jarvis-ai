@@ -18,15 +18,15 @@ main{max-width:900px;margin:auto;padding:20px 16px 36px}.hero{text-align:center;
 @keyframes pulse{50%{transform:scale(1.045);filter:hue-rotate(12deg)}}
 .hero h1{font-size:clamp(30px,8vw,48px);letter-spacing:8px;margin:0;text-shadow:0 0 22px #55dfff88}.subtitle{font-size:12px;color:var(--muted);letter-spacing:2px;margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.tile,.chat-panel,.camera-panel{background:linear-gradient(145deg,#121d34dd,#0a1122ee);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 10px 30px #0003}.tile{text-align:center;min-height:76px}.tile b{display:block;font-size:12px;color:#dceeff;margin-top:7px}.tile span{font-size:19px;color:var(--cyan)}
-.chat-panel{padding:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:1px;color:var(--cyan);margin-bottom:12px}.messages{height:170px;overflow:auto;padding:3px 0;display:flex;flex-direction:column;gap:9px}.msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;background:#182641;color:#dceaff}.msg.user{align-self:flex-end;background:#12394a;border:1px solid #55dfff44}.msg.ai{align-self:flex-start;border:1px solid #ff315b33}
-.controls{display:flex;gap:8px;margin-top:12px}.controls input{min-width:0;flex:1;background:#070e1d;border:1px solid var(--line);border-radius:10px;color:white;padding:12px;font-size:14px;outline:none}.btn{border:1px solid #55dfff66;background:#102b43;color:#eafaff;border-radius:10px;padding:11px 13px;font-weight:700}.btn.primary{background:linear-gradient(120deg,#087da7,#b51d4b);border:0}.btn:active{transform:scale(.97)}
+.chat-panel{padding:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:1px;color:var(--cyan);margin-bottom:12px;gap:8px}.head-right{display:flex;align-items:center;gap:8px}.mini-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 7px;font-size:10px;cursor:pointer}.messages{height:210px;overflow:auto;padding:3px 0;display:flex;flex-direction:column;gap:9px}.msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5;background:#182641;color:#dceaff;white-space:pre-wrap;word-wrap:break-word}.msg.user{align-self:flex-end;background:#12394a;border:1px solid #55dfff44}.msg.ai{align-self:flex-start;border:1px solid #ff315b33}.msg.thinking{opacity:.75;font-style:italic}
+.controls{display:flex;gap:8px;margin-top:12px}.controls input{min-width:0;flex:1;background:#070e1d;border:1px solid var(--line);border-radius:10px;color:white;padding:12px;font-size:14px;outline:none}.btn{border:1px solid #55dfff66;background:#102b43;color:#eafaff;border-radius:10px;padding:11px 13px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(120deg,#087da7,#b51d4b);border:0}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tools .btn{font-size:12px;padding:9px 11px}.camera-panel{margin-top:12px;display:none}.camera-panel video{width:100%;max-height:220px;border-radius:10px;background:#03060c}
 footer{text-align:center;color:#6f809f;font-size:10px;letter-spacing:1.5px;padding:22px 0 5px}
 @media(max-width:520px){header{padding:14px}.grid{gap:7px}.tile{padding:10px 4px}.tile b{font-size:10px}.orb-wrap{height:220px}.orb{width:145px;height:145px}.controls{flex-wrap:wrap}.controls input{flex-basis:100%}.controls .btn{flex:1}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">U</div><span>ULTRON</span></div><div class="status">SYSTEM ONLINE</div></header>
+<header><div class="brand"><div class="logo">U</div><span>ULTRON</span></div><div class="status" id="sysStatus">AI BRAIN ONLINE</div></header>
 <main>
 <section class="hero">
 <div class="eyebrow">ADVANCED PERSONAL AI</div>
@@ -37,8 +37,14 @@ footer{text-align:center;color:#6f809f;font-size:10px;letter-spacing:1.5px;paddi
 <div class="tile"><span>◉</span><b>AI CORE</b></div><div class="tile"><span>◖</span><b>VOICE SYSTEM</b></div><div class="tile"><span>⌕</span><b>SMART TOOLS</b></div>
 </section>
 <section class="chat-panel">
-<div class="panel-head"><span>ULTRON COMMUNICATION</span><span id="langLabel">हिंदी</span></div>
-<div class="messages" id="messages"><div class="msg ai">नमस्ते! मैं ULTRON हूँ। अभी मेरा Dashboard और Voice interface तैयार है। AI Brain अगला चरण है।</div></div>
+<div class="panel-head">
+  <span>ULTRON COMMUNICATION</span>
+  <div class="head-right">
+    <span id="langLabel">हिंदी</span>
+    <button class="mini-btn" id="clearChat" title="Clear Memory">Clear</button>
+  </div>
+</div>
+<div class="messages" id="messages"></div>
 <div class="controls"><input id="prompt" placeholder="Type a message / अपना सवाल लिखें..." autocomplete="off"><button class="btn primary" id="send">SEND</button></div>
 <div class="tools">
 <button class="btn" id="mic">🎙 Speak</button>
@@ -48,19 +54,184 @@ footer{text-align:center;color:#6f809f;font-size:10px;letter-spacing:1.5px;paddi
 </div>
 <div class="camera-panel" id="cameraPanel"><video id="video" autoplay playsinline></video><button class="btn" id="stopCamera" style="margin-top:8px">Close camera</button></div>
 </section>
-<footer>ULTRON AI • PHASE 1 INTERFACE • BUILT FOR MOBILE</footer>
+<footer>ULTRON AI • PHASE 2 AI BRAIN • BUILT FOR MOBILE</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id), messages=$('messages');let lastReply='नमस्ते! मैं ULTRON हूँ। AI Brain अगली चरण में जोड़ा जाएगा।',stream=null;
-function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
-function replyFor(text){const lang=$('language').value;if(lang==='ur-PK')return 'آپ کا پیغام موصول ہوا۔ مکمل AI Brain اگلے مرحلے میں منسلک کیا جائے گا۔';if(lang==='en-IN')return 'I received your message. The full AI Brain will be connected in the next phase.';return 'आपका संदेश मिल गया। पूरा AI Brain अगले चरण में सुरक्षित तरीके से जोड़ा जाएगा।'}
-function send(){const v=$('prompt').value.trim();if(!v)return;add(v,'user');$('prompt').value='';lastReply=replyFor(v);setTimeout(()=>add(lastReply,'ai'),250)}
-$('send').onclick=send;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
-$('language').onchange=()=>{$('langLabel').textContent=$('language').selectedOptions[0].textContent};
-$('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है। Chrome में कोशिश करें।','ai');return}const r=new SR();r.lang=$('language').value;r.onresult=e=>{$('prompt').value=e.results[0][0].transcript;send()};r.onerror=()=>add('Voice input में समस्या आई। Microphone permission जाँचें।','ai');r.start()};
-$('speak').onclick=()=>{if(!('speechSynthesis'in window)){add('इस ब्राउज़र में आवाज़ उपलब्ध नहीं है।','ai');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastReply);u.lang=$('language').value;speechSynthesis.speak(u)};
-$('camera').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:true});$('video').srcObject=stream;$('cameraPanel').style.display='block'}catch(e){add('Camera नहीं खुला। Browser permission जाँचें।','ai')}};
-$('stopCamera').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('cameraPanel').style.display='none'};
+const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyuEkIPZI3r4rUIqROvY_0iLaJKNntcPSW_UVIYyZH5xmmGS0up2RwcDIYPGseZKTp3/exec';
+const STORAGE_KEY = 'ultron_chat_history_v1';
+
+const $ = id => document.getElementById(id);
+const messages = $('messages');
+let lastReply = 'नमस्ते! मैं ULTRON हूँ। मेरा AI Brain अब ऑनलाइन है। आप मुझसे हिंदी, English या اردو में कुछ भी पूछ सकते हैं।';
+let stream = null;
+let isBusy = false;
+let chatHistory = [];
+
+function loadHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(saved) && saved.length) {
+      chatHistory = saved.slice(-16);
+      chatHistory.forEach(item => {
+        addBubble(item.text, item.role === 'user' ? 'user' : 'ai');
+        if (item.role === 'model') lastReply = item.text;
+      });
+      return;
+    }
+  } catch (e) {}
+  addBubble(lastReply, 'ai');
+}
+
+function saveHistory() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(chatHistory.slice(-16)));
+  } catch (e) {}
+}
+
+function addBubble(text, who, isThinking = false) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who + (isThinking ? ' thinking' : '');
+  d.textContent = text;
+  messages.appendChild(d);
+  messages.scrollTop = messages.scrollHeight;
+  return d;
+}
+
+function getLanguageHint() {
+  const lang = $('language').value;
+  if (lang === 'hi-IN') return 'Hindi';
+  if (lang === 'ur-PK') return 'Urdu';
+  return 'English';
+}
+
+function getThinkingText() {
+  const lang = $('language').value;
+  if (lang === 'ur-PK') return 'ULTRON سوچ رہا ہے...';
+  if (lang === 'en-IN') return 'ULTRON is thinking...';
+  return 'ULTRON सोच रहा है...';
+}
+
+async function askUltron(userText) {
+  const payload = {
+    message: userText,
+    language: getLanguageHint(),
+    history: chatHistory.slice(-12)
+  };
+
+  const res = await fetch(BACKEND_URL, {
+    method: 'POST',
+    redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+
+  const rawText = await res.text();
+  let data;
+  try {
+    data = JSON.parse(rawText);
+  } catch (e) {
+    throw new Error('Backend से सही JSON जवाब नहीं मिला।');
+  }
+
+  if (!data.success) {
+    throw new Error(data.error || 'AI Backend Error');
+  }
+  return data.reply;
+}
+
+async function send(autoSpeak = false) {
+  if (isBusy) return;
+  const v = $('prompt').value.trim();
+  if (!v) return;
+
+  isBusy = true;
+  $('send').disabled = true;
+  $('prompt').value = '';
+  addBubble(v, 'user');
+
+  const thinkingBubble = addBubble(getThinkingText(), 'ai', true);
+
+  try {
+    const reply = await askUltron(v);
+    thinkingBubble.remove();
+    addBubble(reply, 'ai');
+    lastReply = reply;
+
+    chatHistory.push({ role: 'user', text: v });
+    chatHistory.push({ role: 'model', text: reply });
+    saveHistory();
+
+    if (autoSpeak) speakText(reply);
+  } catch (err) {
+    thinkingBubble.remove();
+    addBubble('⚠️ त्रुटि: ' + err.message, 'ai');
+  } finally {
+    isBusy = false;
+    $('send').disabled = false;
+  }
+}
+
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    addBubble('इस ब्राउज़र में आवाज़ उपलब्ध नहीं है।', 'ai');
+    return;
+  }
+  speechSynthesis.cancel();
+  const clean = text.replace(/[*#_`]/g, '');
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = $('language').value;
+  speechSynthesis.speak(u);
+}
+
+$('send').onclick = () => send(false);
+$('prompt').addEventListener('keydown', e => { if (e.key === 'Enter') send(false); });
+$('language').onchange = () => { $('langLabel').textContent = $('language').selectedOptions[0].textContent; };
+
+$('clearChat').onclick = () => {
+  chatHistory = [];
+  localStorage.removeItem(STORAGE_KEY);
+  messages.innerHTML = '';
+  lastReply = 'चैट मेमोरी साफ़ कर दी गई है। बताइए, मैं आपकी क्या मदद कर सकता हूँ?';
+  addBubble(lastReply, 'ai');
+};
+
+$('mic').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    addBubble('इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है। Chrome में कोशिश करें।', 'ai');
+    return;
+  }
+  const r = new SR();
+  r.lang = $('language').value;
+  $('mic').textContent = '🛑 Listening...';
+  r.onresult = e => {
+    $('prompt').value = e.results[0][0].transcript;
+    send(true);
+  };
+  r.onerror = () => addBubble('Voice input में समस्या आई। Microphone permission जाँचें।', 'ai');
+  r.onend = () => { $('mic').textContent = '🎙 Speak'; };
+  r.start();
+};
+
+$('speak').onclick = () => speakText(lastReply);
+
+$('camera').onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    $('video').srcObject =stream;
+    $('cameraPanel').style.display = 'block';
+  } catch (e) {
+    addBubble('Camera नहीं खुला। Browser permission जाँचें।', 'ai');
+  }
+};
+
+$('stopCamera').onclick = () => {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null;
+  $('cameraPanel').style.display = 'none';
+};
+
+loadHistory();
 </script>
 </body>
 </html>
