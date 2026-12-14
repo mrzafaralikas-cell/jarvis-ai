@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ER ZAFAR ALI AI — HOLOGRAPHIC CORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #030914;
+      --bg-sidebar: #061022;
+      --bg-panel: #07142b;
+      --bg-card: rgba(9, 24, 50, 0.9);
+      --cyan: #00f0ff;
+      --cyan-mid: #00b8ff;
+      --blue-btn: #1668ff;
+      --green: #00ff9d;
+      --amber: #ffb700;
+      --red: #ff4769;
+      --text-primary: #eef8ff;
+      --text-secondary: #83a8cf;
+      --border-subtle: rgba(0, 210, 255, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 38% 42%, #072248 0%, #030b1a 60%, #01040a 100%);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Rajdhani', sans-serif;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Screen Lock / Strict Mode Overlay (Like Hera in video) */
+    #screenLockOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    #screenLockOverlay.active { display: flex; }
+
+    /* Top Telemetry Strip */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      height: 36px;
+      padding: 0 12px;
+      background: rgba(4, 12, 26, 0.95);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: #ffffff;
+      letter-spacing: 0.8px;
+    }
+    .brand-left span { color: var(--cyan); }
+
+    .telemetry-center {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: #9ec2e6;
+    }
+
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Main 3-Column Layout (Matching Video HUD) */
+    .app-grid {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 175px 1.05fr 1.25fr;
+      overflow: hidden;
+    }
+
+    /* Left Navigation Sidebar */
+    .left-sidebar {
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .nav-btn:hover { background: rgba(0, 184, 255, 0.12); color: #ffffff; }
+    .nav-btn.active {
+      background: linear-gradient(90deg, #1668ff, #0095ff);
+      color: #ffffff;
+      box-shadow: 0 2px 12px rgba(22, 104, 255, 0.45);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 8px;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+
+    /* Center 3D Particle Sphere + Projector Cone Stage (Like Hera Video) */
+    .center-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-right: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 4;
+    }
+
+    .core-heading h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.6px;
+    }
+    .core-status-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      color: var(--cyan);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+    }
+
+    .mode-switch-pill {
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.56rem;
+      color: var(--cyan);
+      cursor: pointer;
+    }
+
+    .hologram-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #holoCanvas {
+      width: 100%;
+      height: 100%;
+      max-width: 440px;
+      max-height: 400px;
+      display: block;
+    }
+
+    /* Audio Output & Waveform Card (Bottom Left of Center Stage like video) */
+    .audio-dock {
+      background: rgba(6, 18, 40, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      z-index: 4;
+    }
+    .audio-dock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .audio-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .talk-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(90deg, #1668ff, #009dff);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 0 14px rgba(22, 104, 255, 0.45);
+    }
+    .talk-btn.listening {
+      background: linear-gradient(90deg, #00b871, #00e68a);
+      color: #02140c;
+    }
+    #waveCanvas {
+      flex: 1;
+      height: 26px;
+      min-width: 60px;
+      display: block;
+    }
+    .stop-pill {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 71, 105, 0.45);
+      background: rgba(255, 71, 105, 0.14);
+      color: #ff8099;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Right Telemetry + Live Transcription + Clock Dashboard (Like Video) */
+    .right-dashboard {
+      background: var(--bg-panel);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    /* Top Row: Live Location Map Card + Uptime Card */
+    .dash-top-row {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 8px;
+    }
+
+    .hud-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 11px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hud-kicker {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.56rem;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .radar-map {
+      height: 62px;
+      border-radius: 7px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.22) 0%, transparent 65%),
+        linear-gradient(rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+        #04132b;
+      background-size: 100% 100%, 14px 14px, 14px 14px;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: 0.72rem;
+    }
+
+    .pin-pulse {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan), 0 0 22px #0077ff;
+    }
+
+    .uptime-big {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    /* Middle Row: Live Transcription + Diagnostics */
+    .dash-mid-row {
+      flex: 1;
+      min-height: 220px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+    }
+
+    .chat-box-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+      margin-bottom: 6px;
+    }
+
+    .bubble-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 92%;
+    }
+    .bubble-row.user { align-self: flex-end; align-items: flex-end; }
+    .bubble-row.ai { align-self: flex-start; align-items: flex-start; }
+
+    .bubble {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      line-height: 1.38;
+    }
+    .bubble-row.user .bubble {
+      background: linear-gradient(135deg, #1a6dff, #0d52cc);
+      color: #ffffff;
+      border-bottom-right-radius: 2px;
+    }
+    .bubble-row.ai .bubble {
+      background: rgba(12, 34, 72, 0.95);
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      color: #e6f4ff;
+      border-bottom-left-radius: 2px;
+    }
+    .bubble-meta {
+      font-size: 0.6rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .input-box-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #030d20;
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      border-radius: 8px;
+      padding: 4px 6px 4px 9px;
+    }
+    .input-box-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 0.76rem;
+      outline: none;
+    }
+    .send-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: none;
+      background: linear-gradient(135deg, #1668ff, #00b8ff);
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Diagnostics + Analog Clock Column */
+    .diag-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .metric-row {
+      margin-bottom: 7px;
+      font-size: 0.7rem;
+    }
+    .metric-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 3px;
+      color: #b7d7f7;
+    }
+    .bar-track {
+      height: 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00b8ff, #00ff9d);
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+
+    .clock-widget {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .digital-clock {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .weather-line {
+      font-size: 0.68rem;
+      color: var(--cyan);
+      margin-top: 3px;
+    }
+
+    /* Sub-panels (Mobile Control, Apps, Memory, Settings) */
+    .sub-view {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sub-view.active { display: flex; }
+
+    .ctrl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .ctrl-tile {
+      padding: 11px 10px;
+      border-radius: 9px;
+      background: rgba(8, 25, 54, 0.92);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.18s;
+    }
+    .ctrl-tile:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 184, 255, 0.16);
+    }
+
+    .field-label { display: block; margin-bottom: 4px; font-size: 0.72rem; color: #b4d4f4; }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 6px;
+      background: #030b1a;
+      color: #ffffff;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      outline: none;
+    }
+
+    .mobile-nav {
+      display: none;
+      z-index: 20;
+      background: #040d1f;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .mobile-nav button {
+      flex: 1;
+      padding: 9px 4px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.66rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mobile-nav button.active {
+      color: var(--cyan);
+      border-top: 2px solid var(--cyan);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    @media (max-width: 860px) {
+      .app-grid { grid-template-columns: 1fr; }
+      .left-sidebar { display: none; }
+      .right-dashboard { display: none; }
+      .right-dashboard.mobile-open { display: flex; }
+      .center-stage.mobile-hidden { display: none; }
+      .dash-top-row, .dash-mid-row { grid-template-columns: 1fr; }
+      .mobile-nav { display: flex; }
+      .telemetry-center { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Strict Mode / Screen Lock Overlay (Like Hera locking screen in the video!) -->
+  <div id="screenLockOverlay">
+    <div style="font-size:3rem;margin-bottom:12px;">🛡️</div>
+    <h2 style="font-family:'Orbitron',sans-serif;color:#00f0ff;font-size:1.1rem;margin-bottom:8px;">ER ZAFAR ALI AI — STRICT FOCUS MODE</h2>
+    <p id="lockReasonTxt" style="color:#a8c7e8;font-size:0.86rem;max-width:340px;line-height:1.45;margin-bottom:18px;">
+      Sir, abhi game khelne ka samay nahi hai. Pehle apni padhai aur interview ki taiyari poori kijiye!
+    </p>
+    <button class="talk-btn" onclick="unlockScreen()">🔓 Unlock System (Sorry Sir, Padhai Karunga)</button>
+  </div>
+
+  <!-- Top Telemetry Bar -->
+  <header class="top-bar">
+    <div class="brand-left">
+      ER ZAFAR ALI <span>AI</span>
+    </div>
+    <div class="telemetry-center">
+      <span id="topClock">06:55:00 PM</span>
+      <span id="topDate">Mon, Dec 14</span>
+      <span id="topCpu">CPU: 22%</span>
+      <span id="topRam">RAM: 54%</span>
+      <span class="online-pill"><span class="online-dot"></span> SYSTEM ONLINE</span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button id="hfPill" class="talk-btn" style="padding:4px 9px;font-size:0.66rem;" onclick="toggleHandsFree()">Hands-Free: Off</button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Holographic HUD -->
+  <div class="app-grid">
+
+    <!-- Left Navigation Sidebar (Matching video's left menu) -->
+    <aside class="left-sidebar">
+      <div class="nav-list">
+        <button class="nav-btn active" onclick="switchView('dashboard', this)">🏠 DASHBOARD</button>
+        <button class="nav-btn" onclick="switchView('control', this)">📱 MOBILE CONTROL</button>
+        <button class="nav-btn" onclick="switchView('apps', this)">🚀 APPS & LAUNCHER</button>
+        <button class="nav-btn" onclick="switchView('memory', this)">🧠 LONG-TERM MEMORY</button>
+        <button class="nav-btn" onclick="switchView('schedule', this)">📅 INTERVIEW & TASKS</button>
+        <button class="nav-btn" onclick="switchView('settings', this)">⚙️ VOICE & API KEY</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>CORE: <b style="color:var(--cyan);">ZAFAR-V4</b></div>
+        <div>MODE: <b id="sidePersonality" style="color:var(--green);">CARING & STRICT</b></div>
+      </div>
+    </aside>
+
+    <!-- Center 3D Hologram Stage (Particle Sphere + Projector Cone like video!) -->
+    <main id="centerStage" class="center-stage">
+      <div class="stage-header">
+        <div class="core-heading">
+          <h2>CORE MIND — 3D HOLOGRAM</h2>
+          <div class="core-status-line">
+            <span class="status-dot"></span>
+            <span id="coreSubStatus">ER ZAFAR ALI AI • Ready • Hindi & English</span>
+          </div>
+        </div>
+        <button class="mode-switch-pill" onclick="toggleAvatarStyle()">SWITCH 3D MODEL</button>
+      </div>
+
+      <div class="hologram-viewport">
+        <canvas id="holoCanvas"></canvas>
+      </div>
+
+      <!-- Bottom Audio Output & Waveform Card -->
+      <div class="audio-dock">
+        <div class="audio-dock-top">
+          <span>🔊 AUDIO OUTPUT • <b id="voiceLabel" style="color:var(--cyan);">MALE NEURAL VOICE</b></span>
+          <span id="stateBadge" style="color:var(--green);">STANDBY</span>
+        </div>
+        <div class="audio-controls-row">
+          <button id="talkBtn" class="talk-btn" onclick="toggleListening()">
+            <span>🎤</span>
+            <span id="talkBtnLabel">Talk to AI</span>
+          </button>
+          <canvas id="waveCanvas"></canvas>
+          <button class="stop-pill" onclick="stopSpeaking()">Stop</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right HUD Dashboard (Live Location, Uptime, Live Transcription, Diagnostics, Clock) -->
+    <section id="rightPanel" class="right-dashboard">
+
+      <!-- MAIN DASHBOARD VIEW -->
+      <div id="view-dashboard" style="display:flex;flex-direction:column;gap:8px;flex:1;overflow:hidden;">
+        <!-- Top Row: Live Location + Uptime -->
+        <div class="dash-top-row">
+          <div class="hud-card">
+            <div class="hud-kicker">
+              <span>📍 LIVE LOCATION</span>
+              <span id="gpsStatus" style="color:var(--green);">LOCKED</span>
+            </div>
+            <div class="radar-map">
+              <div>
+                <div id="locName" style="font-weight:700;color:#ffffff;">Ramnagar, Bihar</div>
+                <div id="locCoords" style="font-size:0.64rem;color:var(--cyan);">27.16° N, 84.32° E • India</div>
+              </div>
+              <div class="pin-pulse"></div>
+            </div>
+          </div>
+
+          <div class="hud-card">
+            <div class="hud-kicker"><span>⏱️ UPTIME</span><span style="color:var(--green);">ACTIVE</span></div>
+            <div id="uptimeClock" class="uptime-big">00:00:00</div>
+            <div style="font-size:0.66rem;color:var(--text-secondary);margin-top:4px;">Mobile Bridge: <b style="color:var(--cyan);">Connected</b></div>
+          </div>
+        </div>
+
+        <!-- Middle Row: Live Transcription + Diagnostics & Analog Clock -->
+        <div class="dash-mid-row">
+          <!-- Live Transcription (Chat) -->
+          <div class="hud-card chat-box-card">
+            <div class="hud-kicker">
+              <span>💬 LIVE TRANSCRIPTION</span>
+              <button onclick="clearChat()" style="background:none;border:none;color:var(--text-secondary);font-size:0.62rem;cursor:pointer;">CLEAR</button>
+            </div>
+
+            <div id="chatScroll" class="chat-scroll">
+              <div class="bubble-row ai">
+                <div class="bubble">Assalam-o-Alaikum Sir! Main ER ZAFAR ALI AI hoon. Aapka mobile control aur 3D holographic core active hai. Boliye kya hukm hai?</div>
+                <div class="bubble-meta"><span>ER ZAFAR ALI AI</span></div>
+              </div>
+            </div>
+
+            <div class="input-box-wrap">
+              <input id="msgInput" type="text" placeholder="Boliye ya type karein (e.g. YouTube kholo, Wi-Fi, Alarm)..." onkeydown="if(event.key==='Enter') sendMessage()" />
+              <button class="send-circle" onclick="sendMessage()">➤</button>
+            </div>
+          </div>
+
+          <!-- Right Column: Diagnostics + Analog Clock -->
+          <div class="diag-col">
+            <div class="hud-card">
+              <div class="hud-kicker"><span>📊 DIAGNOSTICS</span><span style="color:var(--cyan);">OPTIMAL</span></div>
+              <div class="metric-row">
+                <div class="metric-head"><span>CPU LOAD</span><span id="diagCpu">22%</span></div>
+                <div class="bar-track"><div id="barCpu" class="bar-fill" style="width:22%;"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-head"><span>MEMORY</span><span id="diagRam">54%</span></div>
+                <div class="bar-track"><div id="barRam" class="bar-fill" style="width:54%;"></div></div>
+              </div>
+              <div class="metric-row" style="margin-bottom:0;">
+                <div class="metric-head"><span>BATTERY</span><span id="diagBat">88%</span></div>
+                <div class="bar-track"><div id="barBat" class="bar-fill" style="width:88%;"></div></div>
+              </div>
+            </div>
+
+            <div class="hud-card clock-widget">
+              <canvas id="analogClock" width="66" height="66"></canvas>
+              <div style="flex:1;">
+                <div class="hud-kicker" style="margin-bottom:2px;"><span>🕒 LOCAL TIME</span></div>
+                <div id="bigDigitalTime" class="digital-clock">06:55</div>
+                <div id="weatherInfo" class="weather-line">26°C • Clear Sky</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE CONTROL VIEW (Real Android Intents & Device Controls!) -->
+      <div id="view-control" class="sub-view">
+        <div class="hud-card">
+          <div class="hud-kicker"><span>📱 REAL MOBILE HARDWARE & SYSTEM CONTROL</span></div>
+          <p style="font-size:0.72rem;color:var(--text-secondary);margin-bottom:10px;">
+            Neeche diye gaye buttons par tap karein ya seedha aawaz se bolein (jaise <i>"Wi-Fi kholo"</i>, <i>"Call lagao"</i>, <i>"Torch jalao"</i>, <i>"Alarm lagao"</i>):
+          </p>
+          <div class="ctrl-grid">
+            <button class="ctrl-tile" onclick="executeDeviceAction('wifi')"><span>📶 Wi-Fi Settings</span><span>↗</span></button>
+            <button class="ctrl-tile" onclick="executeDeviceAction('bluetooth')"><span>🔵 Bluetooth</span><span>↗</span></button>
+            <button class="ctrl-tile" onclick="executeDeviceAction('settings')"><span>⚙️ Phone Settings</span><span>↗</span></button>
+            <button class="ctrl-tile" onclick="executeDeviceAction('alarm')"><span>⏰ Set Alarm / Clock</span><span>↗</span></button>
+            <button class="ctrl-tile" onclick="executeDeviceAction('camera')"><span>📷 Open Camera</span><span>↗</span></button>
+            <button class="ctrl-tile" onclick="executeDeviceAction('dialer')"><span>📞 Phone Dialer</span><span>↗</span></button>
+            <button class="ctrl-tile" onclick="executeDeviceAction('vibrate')"><span>📳 Vibrate Phone</span><span>⚡</span></button>
+            <button class="ctrl-tile" onclick="lockScreen('Sir, aapne Focus Lock chalu kiya hai. Pehle apna kaam poora kijiye!')" style="border-color:rgba(255,71,105,0.45);color:#ff8ca3;"><span>🔒 Strict Focus Lock</span><span>🛡️</span></button>
+          </div>
+        </div>
+
+        <div class="hud-card">
+          <div class="hud-kicker"><span>📞 QUICK CALL / WHATSAPP BY VOICE</span></div>
+          <div style="display:flex;gap:6px;margin-top:6px;">
+            <input id="quickPhoneInput" type="tel" class="field-input" placeholder="Mobile number daalein (e.g. 9876543210)" />
+            <button class="talk-btn" onclick="callNumber()">📞 Call</button>
+            <button class="talk-btn" style="background:linear-gradient(90deg,#00b871,#00e68a);color:#02140c;" onclick="whatsappNumber()">💬 WA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- APPS & LAUNCHER VIEW -->
+      <div id="view-apps" class="sub-view">
+        <div class="hud-card">
+          <div class="hud-kicker"><span>🚀 INSTANT MOBILE APP LAUNCHER</span></div>
+          <div class="ctrl-grid" style="margin-top:6px;">
+            <button class="ctrl-tile" onclick="launchApp('youtube')"><span>▶️ YouTube</span><span>Open</span></button>
+            <button class="ctrl-tile" onclick="launchApp('whatsapp')"><span>💬 WhatsApp</span><span>Open</span></button>
+            <button class="ctrl-tile" onclick="launchApp('chrome')"><span>🌐 Google Search</span><span>Open</span></button>
+            <button class="ctrl-tile" onclick="launchApp('maps')"><span>🗺️ Google Maps</span><span>Open</span></button>
+            <button class="ctrl-tile" onclick="launchApp('gmail')"><span>✉️ Gmail</span><span>Open</span></button>
+            <button class="ctrl-tile" onclick="launchApp('academy')"><span>🎓 Zafar Ali Academy</span><span>Open</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LONG-TERM MEMORY VIEW -->
+      <div id="view-memory" class="sub-view">
+        <div class="hud-card">
+          <div class="hud-kicker"><span>🧠 LONG-TERM MEMORY</span></div>
+          <div style="display:flex;gap:6px;margin:8px 0;">
+            <input id="memInput" type="text" class="field-input" placeholder="Koi zaroori baat yaad rakhwayein..." />
+            <button class="talk-btn" onclick="addMemory()">Save</button>
+          </div>
+          <ul id="memList" style="list-style:none;display:flex;flex-direction:column;gap:6px;"></ul>
+        </div>
+      </div>
+
+      <!-- INTERVIEW & TASKS VIEW (Just like Hera protecting your career!) -->
+      <div id="view-schedule" class="sub-view">
+        <div class="hud-card">
+          <div class="hud-kicker"><span>📅 CAREER & INTERVIEW GUARDIAN</span></div>
+          <p style="font-size:0.72rem;color:var(--text-secondary);margin-bottom:8px;">
+            Video ki Hera ki tarah, <b>ER ZAFAR ALI AI</b> aapke career aur interviews ka khayal rakhta hai. Aap bol kar dekhein: <i>"Kal mera interview cancel karo"</i> ya <i>"Game chalu karo"</i>!
+          </p>
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <input id="taskInput" type="text" class="field-input" placeholder="e.g. Kal subah 10 baje Interview hai" />
+            <button class="talk-btn" onclick="addTask()">Add</button>
+          </div>
+          <ul id="taskList" style="list-style:none;display:flex;flex-direction:column;gap:6px;"></ul>
+        </div>
+      </div>
+
+      <!-- VOICE & API SETTINGS VIEW -->
+      <div id="view-settings" class="sub-view">
+        <div class="hud-card">
+          <div class="hud-kicker"><span>🎙️ VOICE & AI BRAIN SETTINGS</span></div>
+          <div style="margin-bottom:8px;">
+            <label class="field-label">OpenAI API Key (Optional — ChatGPT Male Voice Onyx):</label>
+            <input id="oaiApiKey" type="password" class="field-input" placeholder="sk-proj-..." />
+          </div>
+          <div style="margin-bottom:8px;">
+            <label class="field-label">ElevenLabs API Key (Optional — HD Male Voice):</label>
+            <input id="elApiKey" type="password" class="field-input" placeholder="sk_..." />
+          </div>
+          <div style="margin-bottom:8px;">
+            <label class="field-label">Mic Recognition Language:</label>
+            <select id="langSelect" class="field-select">
+              <option value="hi-IN" selected>Hindi / Hinglish (India)</option>
+              <option value="en-IN">English (India)</option>
+              <option value="en-US">English (US)</option>
+            </select>
+          </div>
+          <div style="margin-bottom:8px;font-size:0.72rem;">
+            <label>Male Voice Deepness (Pitch): <span id="pitchTxt">0.75</span></label>
+            <input id="pitchRange" type="range" min="0.55" max="1.10" step="0.02" value="0.75" style="width:100%;accent-color:var(--cyan);" oninput="document.getElementById('pitchTxt').innerText=this.value">
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="talk-btn" style="flex:1;justify-content:center;" onclick="saveSettings()">💾 Save</button>
+            <button class="talk-btn" style="flex:1;justify-content:center;background:linear-gradient(90deg,#00b871,#00e68a);color:#02140c;" onclick="speakText('Namaste Sir! Main ER ZAFAR ALI AI hoon. Aapka mobile control aur holographic dashboard bilkul taiyar hai.')">🔊 Test Voice</button>
+          </div>
+          <div id="saveMsg" style="font-size:0.7rem;color:var(--green);margin-top:6px;"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav">
+    <button id="mTab-home" class="active" onclick="mobileSwitch('home')">🌐 Core</button>
+    <button id="mTab-dashboard" onclick="mobileSwitch('dashboard')">💬 HUD Chat</button>
+    <button id="mTab-control" onclick="mobileSwitch('control')">📱 Mobile Ctrl</button>
+    <button id="mTab-apps" onclick="mobileSwitch('apps')">🚀 Apps</button>
+    <button id="mTab-settings" onclick="mobileSwitch('settings')">⚙️ Voice</button>
+  </nav>
+
+  <script>
+    // ========= 1. TELEMETRY, ANALOG CLOCK, BATTERY & LIVE GPS =========
+    const startTime = Date.now();
+
+    function drawAnalogClock(now) {
+      const c = document.getElementById('analogClock');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const r = c.width / 2;
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      ctx.save();
+      ctx.translate(r, r);
+
+      ctx.strokeStyle = '#00f0ff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, r - 3, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const sec = now.getSeconds();
+      const min = now.getMinutes();
+      const hr = now.getHours() % 12;
+
+      // Hour hand
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      const hrAng = (hr + min / 60) * (Math.PI / 6) - Math.PI / 2;
+      ctx.lineTo(Math.cos(hrAng) * (r * 0.5), Math.sin(hrAng) * (r * 0.5));
+      ctx.stroke();
+
+      // Minute hand
+      ctx.strokeStyle = '#00f0ff';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      const minAng = (min + sec / 60) * (Math.PI / 30) - Math.PI / 2;
+      ctx.lineTo(Math.cos(minAng) * (r * 0.72), Math.sin(minAng) * (r * 0.72));
+      ctx.stroke();
+
+      // Second hand
+      ctx.strokeStyle = '#ff4769';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      const secAng = sec * (Math.PI / 30) - Math.PI / 2;
+      ctx.lineTo(Math.cos(secAng) * (r * 0.8), Math.sin(secAng) * (r * 0.8));
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function updateTelemetry() {
+      const now = new Date();
+      document.getElementById('topClock').innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('topDate').innerText = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      document.getElementById('bigDigitalTime').innerText = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+      const diff = Math.floor((Date.now() - startTime) / 1000);
+      const hh = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const ss = String(diff % 60).padStart(2, '0');
+      document.getElementById('uptimeClock').innerText = `${hh}:${mm}:${ss}`;
+
+      const cpu = 20 + Math.floor(Math.random() * 14);
+      const ram = 50 + Math.floor(Math.random() * 10);
+      document.getElementById('topCpu').innerText = `CPU: ${cpu}%`;
+      document.getElementById('topRam').innerText = `RAM: ${ram}%`;
+      document.getElementById('diagCpu').innerText = `${cpu}%`;
+      document.getElementById('barCpu').style.width = `${cpu}%`;
+      document.getElementById('diagRam').innerText = `${ram}%`;
+      document.getElementById('barRam').style.width = `${ram}%`;
+
+      drawAnalogClock(now);
+    }
+    setInterval(updateTelemetry, 1000);
+    updateTelemetry();
+
+    // Real Battery Level (Android WebView / Chrome)
+    if (navigator.getBattery) {
+      navigator.getBattery().then(bat => {
+        const updateBat = () => {
+          const pct = Math.round(bat.level * 100);
+          document.getElementById('diagBat').innerText = pct + '%';
+          document.getElementById('barBat').style.width = pct + '%';
+        };
+        updateBat();
+        bat.addEventListener('levelchange', updateBat);
+      });
+    }
+
+    // Real GPS Location
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(pos => {
+        const lat = pos.coords.latitude.toFixed(2);
+        const lon = pos.coords.longitude.toFixed(2);
+        document.getElementById('locCoords').innerText = `${lat}° N, ${lon}° E • Live GPS`;
+        document.getElementById('gpsStatus').innerText = 'GPS LIVE';
+      }, () => {});
+    }
+
+    // ========= 2. 3D PARTICLE SPHERE + PROJECTOR CONE (LIKE HERA VIDEO!) & MALE AVATAR =========
+    const holoCanvas = document.getElementById('holoCanvas');
+    const ctx = holoCanvas.getContext('2d');
+    let t = 0;
+    let mode = 'idle'; // idle | listening | thinking | speaking
+    let avatarStyle = 'sphere'; // 'sphere' (3D dot sphere + projector beam like video) or 'humanoid'
+
+    function toggleAvatarStyle() {
+      avatarStyle = avatarStyle === 'sphere' ? 'humanoid' : 'sphere';
+    }
+
+    // Generate Fibonacci 3D Sphere points (Exactly like Hera's glowing dotted 3D sphere!)
+    const spherePoints = [];
+    const N_PTS = 240;
+    const goldenRatio = (1 + Math.sqrt(5)) / 2;
+    for (let i = 0; i < N_PTS; i++) {
+      const theta = 2 * Math.PI * i / goldenRatio;
+      const phi = Math.acos(1 - 2 * (i + 0.5) / N_PTS);
+      spherePoints.push({
+        x: Math.cos(theta) * Math.sin(phi),
+        y: Math.sin(theta) * Math.sin(phi),
+        z: Math.cos(phi)
+      });
+    }
+
+    function resizeHolo() {
+      const box = holoCanvas.parentElement.getBoundingClientRect();
+      const w = Math.min(box.width, 440);
+      const h = Math.min(box.height, 400);
+      holoCanvas.width = w * window.devicePixelRatio;
+      holoCanvas.height = h * window.devicePixelRatio;
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+    window.addEventListener('resize', resizeHolo);
+    resizeHolo();
+
+    function drawHologram() {
+      const w = holoCanvas.width / window.devicePixelRatio;
+      const h = holoCanvas.height / window.devicePixelRatio;
+      const cx = w / 2;
+      const cy = h * 0.42;
+      const S = Math.min(w, h) * 0.34;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const isSpeak = mode === 'speaking';
+      const isListen = mode === 'listening';
+      const primaryColor = isListen ? '#00ff9d' : (mode === 'thinking' ? '#ffb700' : '#00f0ff');
+      const pulse = isSpeak ? (1 + Math.sin(t * 14) * 0.08) : (1 + Math.sin(t * 2) * 0.02);
+
+      // Ambient radial glow
+      const amb = ctx.createRadialGradient(cx, cy, 8, cx, cy, S * 1.6);
+      amb.addColorStop(0, isListen ? 'rgba(0, 255, 157, 0.25)' : 'rgba(0, 220, 255, 0.28)');
+      amb.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = amb;
+      ctx.beginPath();
+      ctx.arc(cx, cy, S * 1.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Projector Base & Triangular Light Beam (Exact match to video!)
+      const baseY = h * 0.87;
+      const beamGrad = ctx.createLinearGradient(cx, baseY, cx, cy + S * 0.4);
+      beamGrad.addColorStop(0, 'rgba(0, 240, 255, 0.35)');
+      beamGrad.addColorStop(1, 'rgba(0, 240, 255, 0.02)');
+      ctx.fillStyle = beamGrad;
+      ctx.beginPath();
+      ctx.moveTo(cx - S * 0.72, baseY);
+      ctx.lineTo(cx - S * 0.28, cy + S * 0.35);
+      ctx.lineTo(cx + S * 0.28, cy + S * 0.35);
+      ctx.lineTo(cx + S * 0.72, baseY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Projector Cone Side Lines
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.55)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(cx - S * 0.72, baseY);
+      ctx.lineTo(cx - S * 0.25, cy + S * 0.32);
+      ctx.moveTo(cx + S * 0.72, baseY);
+      ctx.lineTo(cx + S * 0.25, cy + S * 0.32);
+      ctx.stroke();
+
+      // Glowing Emitter Ring at Bottom
+      ctx.strokeStyle = primaryColor;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, baseY, S * 0.74, S * 0.13, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 3 Small Status Dots inside Emitter Base (Like video)
+      [-S * 0.24, 0, S * 0.24].forEach((dx, i) => {
+        ctx.fillStyle = i === 1 ? '#00ff9d' : '#00f0ff';
+        ctx.beginPath();
+        ctx.arc(cx + dx, baseY, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (avatarStyle === 'sphere') {
+        // 3D Rotating Luminous Particle Sphere (Matching Hera's 3D Dot Globe)
+        const rotY = t * (isSpeak ? 1.4 : 0.55);
+        const rotX = Math.sin(t * 0.4) * 0.25;
+        const R = S * 0.92 * pulse;
+
+        spherePoints.forEach((pt, idx) => {
+          // Rotate Y
+          const x1 = pt.x * Math.cos(rotY) - pt.z * Math.sin(rotY);
+          const z1 = pt.z * Math.cos(rotY) + pt.x * Math.sin(rotY);
+          // Rotate X
+          const y2 = pt.y * Math.cos(rotX) - z1 * Math.sin(rotX);
+          const z2 = z1 * Math.cos(rotX) + pt.y * Math.sin(rotX);
+
+          const scale = 1 / (1 - z2 * 0.32);
+          const sx = cx + x1 * R * scale;
+          const sy = cy + y2 * R * scale;
+          const dotSize = Math.max(1.1, (z2 + 1.4) * 1.45 * (isSpeak ? (1 + 0.25 * Math.sin(t * 16 + idx)) : 1));
+
+          ctx.fillStyle = z2 > 0 ? '#dffcff' : 'rgba(0, 195, 255, 0.38)';
+          ctx.beginPath();
+          ctx.arc(sx, sy, dotSize, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else {
+        // Male Humanoid Hologram Mode
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.strokeStyle = primaryColor;
+        ctx.fillStyle = 'rgba(0, 220, 255, 0.35)';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, -S * 0.32, S * 0.26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-S * 0.55, S * 0.45);
+        ctx.quadraticCurveTo(-S * 0.45, S * 0.05, 0, S * 0.05);
+        ctx.quadraticCurveTo(S * 0.45, S * 0.05, S * 0.55, S * 0.45);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      t += 0.025;
+      requestAnimationFrame(drawHologram);
+    }
+    drawHologram();
+
+    // ========= 3. LIVE WAVEFORM BAR =========
+    const waveCanvas = document.getElementById('waveCanvas');
+    const wCtx = waveCanvas.getContext('2d');
+    let wavePhase = 0;
+
+    function drawWaveform() {
+      const rect = waveCanvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        waveCanvas.width = rect.width * window.devicePixelRatio;
+        waveCanvas.height = rect.height * window.devicePixelRatio;
+        wCtx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+
+        const w = rect.width;
+        const h = rect.height;
+        const mid = h / 2;
+        wCtx.clearRect(0, 0, w, h);
+
+        const active = (mode === 'speaking' || mode === 'listening');
+        const amp = active ? h * 0.38 : 2.2;
+        const color = mode === 'listening' ? '#00ff9d' : (mode === 'speaking' ? '#00f0ff' : '#1668ff');
+
+        wCtx.strokeStyle = color;
+        wCtx.lineWidth = 2;
+        wCtx.beginPath();
+        for (let x = 0; x < w; x += 2) {
+          const env = Math.sin((x / w) * Math.PI);
+          const y = mid + Math.sin(x * 0.09 + wavePhase) * Math.cos(x * 0.03 - wavePhase * 0.7) * amp * env;
+          if (x === 0) wCtx.moveTo(x, y);
+          else wCtx.lineTo(x, y);
+        }
+        wCtx.stroke();
+      }
+      wavePhase += (mode === 'speaking' || mode === 'listening') ? 0.24 : 0.05;
+      requestAnimationFrame(drawWaveform);
+    }
+    drawWaveform();
+
+    // ========= 4. NAVIGATION & VIEW SWITCHING =========
+    function switchView(viewName, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.getElementById('view-dashboard').style.display = viewName === 'dashboard' ? 'flex' : 'none';
+      ['control', 'apps', 'memory', 'schedule', 'settings'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('active', v === viewName);
+      });
+    }
+
+    function mobileSwitch(tab) {
+      document.querySelectorAll('.mobile-nav button').forEach(b => b.classList.remove('active'));
+      const active = document.getElementById('mTab-' + tab);
+      if (active) active.classList.add('active');
+
+      const center = document.getElementById('centerStage');
+      const right = document.getElementById('rightPanel');
+
+      if (tab === 'home') {
+        center.classList.remove('mobile-hidden');
+        right.classList.remove('mobile-open');
+      } else {
+        center.classList.add('mobile-hidden');
+        right.classList.add('mobile-open');
+        switchView(tab, null);
+      }
+    }
+
+    // ========= 5. REAL MOBILE DEVICE CONTROL & ANDROID INTENTS =========
+    function lockScreen(reason) {
+      document.getElementById('lockReasonTxt').innerText = reason;
+      document.getElementById('screenLockOverlay').classList.add('active');
+    }
+
+    function unlockScreen() {
+      document.getElementById('screenLockOverlay').classList.remove('active');
+      speakText('Shabash Sir! Ab focus ke saath kaam shuru kijiye.');
+    }
+
+    function executeDeviceAction(action) {
+      // Android Intent URLs (Work inside MIT App Inventor WebViewer & Android Chrome!)
+      const intents = {
+        wifi: 'intent:#Intent;action=android.settings.WIFI_SETTINGS;end',
+        bluetooth: 'intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end',
+        settings: 'intent:#Intent;action=android.settings.SETTINGS;end',
+        alarm: 'intent:#Intent;action=android.intent.action.SET_ALARM;end',
+        camera: 'intent:#Intent;action=android.media.action.IMAGE_CAPTURE;end',
+        dialer: 'tel:'
+      };
+
+      if (action === 'vibrate') {
+        if (navigator.vibrate) navigator.vibrate([250, 120, 250]);
+        return 'Sir, phone vibrate kar diya gaya hai.';
+      }
+
+      if (intents[action]) {
+        window.location.href = intents[action];
+        return `Sir, aapke phone ka ${action.toUpperCase()} panel khol raha hoon.`;
+      }
+      return 'Sir, command execute ho gayi hai.';
+    }
+
+    function launchApp(app) {
+      const urls = {
+        youtube: 'https://m.youtube.com',
+        whatsapp: 'https://wa.me/',
+        chrome: 'https://www.google.com',
+        maps: 'https://maps.google.com',
+        gmail: 'https://mail.google.com',
+        academy: 'https://mrzafaralikas-cell.github.io/academy-site/'
+      };
+      if (urls[app]) {
+        window.open(urls[app], '_blank');
+      }
+    }
+
+    function callNumber() {
+      const num = document.getElementById('quickPhoneInput').value.trim();
+      if (!num) return alert('Mobile number daalein Sir.');
+      window.location.href = 'tel:' + num;
+    }
+
+    function whatsappNumber() {
+      let num = document.getElementById('quickPhoneInput').value.replace(/\D/g, '');
+      if (!num) return alert('Mobile number daalein Sir.');
+      if (num.length === 10) num = '91' + num;
+      window.open('https://wa.me/' + num, '_blank');
+    }
+
+    // ========= 6. MEMORY & INTERVIEW GUARDIAN =========
+    let memories = JSON.parse(localStorage.getItem('ez_mem_v2') || '["Creator: Er Zafar Ali","Academy: Nishulk Shiksha Seva"]');
+    let tasks = JSON.parse(localStorage.getItem('ez_tasks_v2') || '["Kal subah 10:00 AM — Important Career Interview"]');
+
+    function renderLists() {
+      document.getElementById('memList').innerHTML = memories.map((m, i) =>
+        `<li style="padding:7px 9px;background:#030c1c;border-left:3px solid #00f0ff;border-radius:6px;font-size:0.74rem;display:flex;justify-content:space-between;">
+          <span>${escapeHtml(m)}</span><button onclick="memories.splice(${i},1);renderLists()" style="background:none;border:none;color:#ff4769;cursor:pointer;">✕</button>
+        </li>`).join('');
+      localStorage.setItem('ez_mem_v2', JSON.stringify(memories));
+
+      document.getElementById('taskList').innerHTML = tasks.map((tk, i) =>
+        `<li style="padding:7px 9px;background:#030c1c;border-left:3px solid #00ff9d;border-radius:6px;font-size:0.74rem;display:flex;justify-content:space-between;">
+          <span>${escapeHtml(tk)}</span><button onclick="tasks.splice(${i},1);renderLists()" style="background:none;border:none;color:#ff4769;cursor:pointer;">✕</button>
+        </li>`).join('');
+      localStorage.setItem('ez_tasks_v2', JSON.stringify(tasks));
+    }
+    function addMemory() {
+      const inp = document.getElementById('memInput');
+      if (!inp.value.trim()) return;
+      memories.push(inp.value.trim());
+      inp.value = '';
+      renderLists();
+    }
+    function addTask() {
+      const inp = document.getElementById('taskInput');
+      if (!inp.value.trim()) return;
+      tasks.push(inp.value.trim());
+      inp.value = '';
+      renderLists();
+    }
+    renderLists();
+
+    // ========= 7. VOICE ENGINE (OPENAI ONYX + ELEVENLABS + SMART MALE TTS) =========
+    let handsFree = false;
+    let isListening = false;
+    let currentAudio = null;
+    let chatHistory = [];
+
+    function saveSettings() {
+      localStorage.setItem('ez_oai_key', document.getElementById('oaiApiKey').value.trim());
+      localStorage.setItem('ez_el_key', document.getElementById('elApiKey').value.trim());
+      document.getElementById('saveMsg').innerText = '✅ Settings Saved!';
+      setTimeout(() => document.getElementById('saveMsg').innerText = '', 3000);
+    }
+    document.getElementById('oaiApiKey').value = localStorage.getItem('ez_oai_key') || '';
+    document.getElementById('elApiKey').value = localStorage.getItem('ez_el_key') || '';
+
+    function toggleHandsFree() {
+      handsFree = !handsFree;
+      const btn = document.getElementById('hfPill');
+      btn.innerText = handsFree ? 'Hands-Free: On' : 'Hands-Free: Off';
+      btn.style.background = handsFree ? 'linear-gradient(90deg, #00b871, #00e68a)' : '';
+      btn.style.color = handsFree ? '#02140c' : '#ffffff';
+      if (handsFree && !isListening) startListening();
+    }
+
+    function setState(newMode, label) {
+      mode = newMode;
+      document.getElementById('stateBadge').innerText = label;
+      const talkBtn = document.getElementById('talkBtn');
+      const talkLbl = document.getElementById('talkBtnLabel');
+      if (newMode === 'listening') {
+        talkBtn.classList.add('listening');
+        talkLbl.innerText = 'Listening...';
+      } else {
+        talkBtn.classList.remove('listening');
+        talkLbl.innerText = 'Talk to AI';
+      }
+    }
+
+    async function speakText(text) {
+      stopSpeaking();
+
+      // 1. Try OpenAI Male Voice (Onyx) if key set
+      const oaiKey = (localStorage.getItem('ez_oai_key') || '').trim();
+      if (oaiKey) {
+        try {
+          const r = await fetch('https://api.openai.com/v1/audio/speech', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + oaiKey, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ model: 'tts-1', voice: 'onyx', input: text })
+          });
+          if (r.ok) {
+            const url = URL.createObjectURL(await r.blob());
+            currentAudio = new Audio(url);
+            currentAudio.onplay = () => setState('speaking', 'SPEAKING (ONYX)');
+            currentAudio.onended = () => {
+              URL.revokeObjectURL(url);
+              setState('idle', 'STANDBY');
+              if (handsFree) setTimeout(() => { if (handsFree) startListening(); }, 500);
+            };
+            await currentAudio.play();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // 2. Try ElevenLabs Male Voice if key set
+      const elKey = (localStorage.getItem('ez_el_key') || '').trim();
+      if (elKey) {
+        try {
+          const r2 = await fetch('https://api.elevenlabs.io/v1/text-to-speech/nPczCjzI2devNBz1zQrb', {
+            method: 'POST',
+            headers: { 'xi-api-key': elKey, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text, model_id: 'eleven_multilingual_v2' })
+          });
+          if (r2.ok) {
+            const url2 = URL.createObjectURL(await r2.blob());
+            currentAudio = new Audio(url2);
+            currentAudio.onplay = () => setState('speaking', 'SPEAKING (11LABS)');
+            currentAudio.onended = () => {
+              URL.revokeObjectURL(url2);
+              setState('idle', 'STANDBY');
+              if (handsFree) setTimeout(() => { if (handsFree) startListening(); }, 500);
+            };
+            await currentAudio.play();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      // 3. Built-in Male TTS (Always works offline & free!)
+      if (!('speechSynthesis' in window)) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const maleHi = voices.find(v => v.lang.includes('hi') && /(x-hic|x-hid|male|hemant|madhur)/i.test(v.name + v.voiceURI));
+      const anyHi = voices.find(v => v.lang.includes('hi'));
+      if (maleHi || anyHi) utter.voice = maleHi || anyHi;
+      utter.lang = document.getElementById('langSelect').value || 'hi-IN';
+      utter.rate = 0.98;
+      utter.pitch = parseFloat(document.getElementById('pitchRange').value) || 0.75;
+
+      utter.onstart = () => setState('speaking', 'SPEAKING');
+      utter.onend = () => {
+        setState('idle', 'STANDBY');
+        if (handsFree) setTimeout(() => { if (handsFree) startListening(); }, 500);
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeaking() {
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      setState('idle', 'STANDBY');
+    }
+
+    // ========= 8. VOICE COMMAND ROUTER + CARING/STRICT AI BRAIN (LIKE HERA VIDEO) =========
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function addBubble(who, text) {
+      const box = document.getElementById('chatScroll');
+      const row = document.createElement('div');
+      row.className = 'bubble-row ' + who;
+      const tStr = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      row.innerHTML = `<div class="bubble">${escapeHtml(text)}</div><div class="bubble-meta"><span>${who === 'user' ? 'You' : 'ER ZAFAR ALI AI'} • ${tStr}</span></div>`;
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearChat() {
+      document.getElementById('chatScroll').innerHTML = '';
+      chatHistory = [];
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.onstart = () => { isListening = true; setState('listening', 'LISTENING'); };
+      recognition.onresult = (e) => { isListening = false; handleUserCommand(e.results[0][0].transcript); };
+      recognition.onerror = () => { isListening = false; setState('idle', 'STANDBY'); };
+      recognition.onend = () => { isListening = false; if (mode === 'listening') setState('idle', 'STANDBY'); };
+    }
+
+    function startListening() {
+      if (!recognition) return alert('Chrome ya Android App mein mic use karein.');
+      stopSpeaking();
+      recognition.lang = document.getElementById('langSelect').value || 'hi-IN';
+      try { recognition.start(); } catch (e) {}
+    }
+
+    function toggleListening() {
+      if (isListening) { recognition.stop(); isListening = false; setState('idle', 'STANDBY'); }
+      else startListening();
+    }
+
+    function sendMessage() {
+      const inp = document.getElementById('msgInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      handleUserCommand(txt);
+    }
+
+    async function handleUserCommand(query) {
+      addBubble('user', query);
+      setState('thinking', 'THINKING');
+      const q = query.toLowerCase();
+
+      // --- A. HERA-STYLE INTERVIEW & GAME GUARDIAN (Exact Scene from your Video!) ---
+      if ((q.includes('interview') || q.includes('इंटरव्यू')) && (q.includes('cancel') || q.includes('कैंसिल') || q.includes('छोड़ो') || q.includes('chhodo'))) {
+        const reply = 'Nahi Sir, main is interview ko cancel nahi kar sakta! Yeh aapke career ke liye bahut important hai — mujhe aapki fikr hai, isliye main ise cancel nahi karunga.';
+        addBubble('ai', reply);
+        speakText(reply);
+        return;
+      }
+
+      if (q.includes('game') || q.includes('गेम') || q.includes('pubg') || q.includes('free fire')) {
+        const reply = 'Nahi Sir! Agar aapne interview aur padhai ki taiyari nahi ki, toh main aapke khilaf kade kadam uthaunga — abhi aapka screen lock ho raha hai!';
+        addBubble('ai', reply);
+        speakText(reply);
+        setTimeout(() => {
+          lockScreen('Sir, aapne game chalu karne ko kaha tha. Pehle apni padhai aur interview ki taiyari poori kijiye!');
+        }, 4200);
+        return;
+      }
+
+      // --- B. REAL MOBILE DEVICE & APP VOICE CONTROLS ---
+      if (q.includes('wifi') || q.includes('वाईफाई') || q.includes('वाई-फाई')) {
+        const r = executeDeviceAction('wifi');
+        addBubble('ai', r); speakText(r); return;
+      }
+      if (q.includes('bluetooth') || q.includes('ब्लूटूथ')) {
+        const r = executeDeviceAction('bluetooth');
+        addBubble('ai', r); speakText(r); return;
+      }
+      if (q.includes('alarm') || q.includes('अलार्म')) {
+        const r = executeDeviceAction('alarm');
+        addBubble('ai', r); speakText(r); return;
+      }
+      if (q.includes('camera') || q.includes('कैमरा') || q.includes('photo')) {
+        const r = executeDeviceAction('camera');
+        addBubble('ai', r); speakText(r); return;
+      }
+      if (q.includes('setting') || q.includes('सेटिंग')) {
+        const r = executeDeviceAction('settings');
+        addBubble('ai', r); speakText(r); return;
+      }
+      if (q.includes('vibrate') || q.includes('वाइब्रेट')) {
+        const r = executeDeviceAction('vibrate');
+        addBubble('ai', r); speakText(r); return;
+      }
+      if (q.includes('youtube') || q.includes('यूट्यूब')) {
+        const r = 'Ji Sir, YouTube khol raha hoon.';
+        addBubble('ai', r); speakText(r); launchApp('youtube'); return;
+      }
+      if (q.includes('whatsapp') || q.includes('व्हाट्सएप')) {
+        const r = 'Ji Sir, WhatsApp khol raha hoon.';
+        addBubble('ai', r); speakText(r); launchApp('whatsapp'); return;
+      }
+      if (q.includes('google') || q.includes('गूगल') || q.includes('search')) {
+        const r = 'Ji Sir, Google khol raha hoon.';
+        addBubble('ai', r); speakText(r); launchApp('chrome'); return;
+      }
+      if (q.includes('call') || q.includes('कॉल') || q.includes('phone lagao')) {
+        const r = executeDeviceAction('dialer');
+        addBubble('ai', r); speakText(r); return;
+      }
+
+      // --- C. SMART CONVERSATIONAL AI REPLY ---
+      const sysPrompt = `You are ER ZAFAR ALI AI, a loyal, intelligent, caring yet strict personal AI assistant created by Er Zafar Ali (inspired by JARVIS and Hera). Address the user as Sir. Reply in 1-2 natural, expressive sentences in the same language (Hindi, Hinglish, or English). Memory: [${memories.join(' | ')}].`;
+
+      try {
+        const oaiKey = (localStorage.getItem('ez_oai_key') || '').trim();
+        if (oaiKey) {
+          const resOai = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + oaiKey, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: 'gpt-4o-mini',
+              messages: [{ role: 'system', content: sysPrompt }, ...chatHistory.slice(-4), { role: 'user', content: query }],
+              max_tokens: 150
+            })
+          });
+          if (resOai.ok) {
+            const d = await resOai.json();
+            const reply = d?.choices?.[0]?.message?.content?.trim();
+            if (reply) {
+              chatHistory.push({ role: 'user', content: query }, { role: 'assistant', content: reply });
+              addBubble('ai', reply); speakText(reply); return;
+            }
+          }
+        }
+
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 6500);
+        const res = await fetch('https://text.pollinations.ai/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: [{ role: 'system', content: sysPrompt }, ...chatHistory.slice(-4), { role: 'user', content: query }],
+            model: 'openai',
+            seed: Math.floor(Math.random() * 999999)
+          }),
+          signal: ctrl.signal
+        });
+        clearTimeout(tid);
+        if (res.ok) {
+          const txt = (await res.text()).trim();
+          if (txt && !txt.startsWith('<!DOCTYPE') && !txt.includes('Too Many Requests')) {
+            chatHistory.push({ role: 'user', content: query }, { role: 'assistant', content: txt });
+            addBubble('ai', txt); speakText(txt); return;
+          }
+        }
+      } catch (e) {}
+
+      const local = getInstantLocalReply(query);
+      addBubble('ai', local);
+      speakText(local);
+    }
+
+    function getInstantLocalReply(q) {
+      const s = q.toLowerCase();
+      if (s.includes('कौन') || s.includes('kaun') || s.includes('naam') || s.includes('who are you')) {
+        return 'Sir, main ER ZAFAR ALI AI hoon — aapka personal holographic AI assistant, jo aapke mobile aur career dono ka khayal rakhta hai.';
+      }
+      if (s.includes('क्या कर') || s.includes('kya kar') || s.includes('madad')) {
+        return 'Sir, main aapke phone ka Wi-Fi, Bluetooth, Camera, Alarm, Calls aur Apps chala sakta hoon, aur aapki padhai aur career mein poori madad kar sakta hoon.';
+      }
+      if (s.includes('समय') || s.includes('time') || s.includes('baje')) {
+        return 'Sir, abhi samay ho raha hai ' + new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' }) + '.';
+      }
+      if (s.includes('सलाम') || s.includes('नमस्ते') || s.includes('hello') || s.includes('hi')) {
+        return 'Assalam-o-Alaikum Sir! Main ER ZAFAR ALI AI hoon. Bataiye aaj main aapki kya madad karoon?';
+      }
+      return `Ji Sir, main aapki baat samajh raha hoon — "${q}". Aap mujhse mobile control ke liye YouTube, Wi-Fi, Alarm, Camera ya Call ke liye bhi bol sakte hain!`;
+    }
+  </script>
+</body>
+</html>
