@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>ULTRON AI</title>
+<style>
+:root{--bg:#070b18;--panel:#10182b;--line:rgba(112,157,255,.2);--cyan:#55dfff;--red:#ff315b;--muted:#9aabc8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 20%,#17264b 0,#090f20 38%,#050812 100%);color:#edf6ff;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line);background:#080d1acc;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:3px}.logo{width:35px;height:35px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);box-shadow:0 0 18px #55dfff66}
+.status{font-size:11px;color:#70f4c0;letter-spacing:1px}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#70f4c0;margin-right:7px;box-shadow:0 0 10px #70f4c0}
+main{max-width:900px;margin:auto;padding:20px 16px 36px}.hero{text-align:center;padding:18px 0 12px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:4px}
+.orb-wrap{height:245px;display:grid;place-items:center;position:relative}.orb{width:170px;height:170px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#c8fbff 0,#49dfff 5%,#126da9 23%,#101d50 53%,#080d20 70%);box-shadow:0 0 25px #39dfff99,0 0 75px #1678ff77,inset 0 0 25px #bdfaff88;animation:pulse 3s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;inset:-15px;border:1px solid #55dfff88;border-radius:50%;transform:rotateX(67deg);box-shadow:0 0 16px #55dfff55}.orb:after{inset:-28px;transform:rotateX(67deg) rotate(55deg);border-color:#ff315b88}
+.core{position:absolute;inset:38px;border-radius:50%;border:1px solid #b6f7ff88;box-shadow:inset 0 0 20px #55dfff88}
+@keyframes pulse{50%{transform:scale(1.045);filter:hue-rotate(12deg)}}
+.hero h1{font-size:clamp(30px,8vw,48px);letter-spacing:8px;margin:0;text-shadow:0 0 22px #55dfff88}.subtitle{font-size:12px;color:var(--muted);letter-spacing:2px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.tile,.chat-panel,.camera-panel{background:linear-gradient(145deg,#121d34dd,#0a1122ee);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 10px 30px #0003}.tile{text-align:center;min-height:76px}.tile b{display:block;font-size:12px;color:#dceeff;margin-top:7px}.tile span{font-size:19px;color:var(--cyan)}
+.chat-panel{padding:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:1px;color:var(--cyan);margin-bottom:12px}.messages{height:170px;overflow:auto;padding:3px 0;display:flex;flex-direction:column;gap:9px}.msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;background:#182641;color:#dceaff}.msg.user{align-self:flex-end;background:#12394a;border:1px solid #55dfff44}.msg.ai{align-self:flex-start;border:1px solid #ff315b33}
+.controls{display:flex;gap:8px;margin-top:12px}.controls input{min-width:0;flex:1;background:#070e1d;border:1px solid var(--line);border-radius:10px;color:white;padding:12px;font-size:14px;outline:none}.btn{border:1px solid #55dfff66;background:#102b43;color:#eafaff;border-radius:10px;padding:11px 13px;font-weight:700}.btn.primary{background:linear-gradient(120deg,#087da7,#b51d4b);border:0}.btn:active{transform:scale(.97)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tools .btn{font-size:12px;padding:9px 11px}.camera-panel{margin-top:12px;display:none}.camera-panel video{width:100%;max-height:220px;border-radius:10px;background:#03060c}
+footer{text-align:center;color:#6f809f;font-size:10px;letter-spacing:1.5px;padding:22px 0 5px}
+@media(max-width:520px){header{padding:14px}.grid{gap:7px}.tile{padding:10px 4px}.tile b{font-size:10px}.orb-wrap{height:220px}.orb{width:145px;height:145px}.controls{flex-wrap:wrap}.controls input{flex-basis:100%}.controls .btn{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">U</div><span>ULTRON</span></div><div class="status">SYSTEM ONLINE</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">ADVANCED PERSONAL AI</div>
+<div class="orb-wrap"><div class="orb"><div class="core"></div></div></div>
+<h1>ULTRON AI</h1><div class="subtitle">YOUR INTELLIGENT DIGITAL ASSISTANT</div>
+</section>
+<section class="grid">
+<div class="tile"><span>◉</span><b>AI CORE</b></div><div class="tile"><span>◖</span><b>VOICE SYSTEM</b></div><div class="tile"><span>⌕</span><b>SMART TOOLS</b></div>
+</section>
+<section class="chat-panel">
+<div class="panel-head"><span>ULTRON COMMUNICATION</span><span id="langLabel">हिंदी</span></div>
+<div class="messages" id="messages"><div class="msg ai">नमस्ते! मैं ULTRON हूँ। अभी मेरा Dashboard और Voice interface तैयार है। AI Brain अगला चरण है।</div></div>
+<div class="controls"><input id="prompt" placeholder="Type a message / अपना सवाल लिखें..." autocomplete="off"><button class="btn primary" id="send">SEND</button></div>
+<div class="tools">
+<button class="btn" id="mic">🎙 Speak</button>
+<button class="btn" id="speak">🔊 Read reply</button>
+<select class="btn" id="language" aria-label="Language"><option value="hi-IN">हिंदी</option><option value="en-IN">English</option><option value="ur-PK">اردو</option></select>
+<button class="btn" id="camera">📷 Camera</button>
+</div>
+<div class="camera-panel" id="cameraPanel"><video id="video" autoplay playsinline></video><button class="btn" id="stopCamera" style="margin-top:8px">Close camera</button></div>
+</section>
+<footer>ULTRON AI • PHASE 1 INTERFACE • BUILT FOR MOBILE</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), messages=$('messages');let lastReply='नमस्ते! मैं ULTRON हूँ। AI Brain अगली चरण में जोड़ा जाएगा।',stream=null;
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+function replyFor(text){const lang=$('language').value;if(lang==='ur-PK')return 'آپ کا پیغام موصول ہوا۔ مکمل AI Brain اگلے مرحلے میں منسلک کیا جائے گا۔';if(lang==='en-IN')return 'I received your message. The full AI Brain will be connected in the next phase.';return 'आपका संदेश मिल गया। पूरा AI Brain अगले चरण में सुरक्षित तरीके से जोड़ा जाएगा।'}
+function send(){const v=$('prompt').value.trim();if(!v)return;add(v,'user');$('prompt').value='';lastReply=replyFor(v);setTimeout(()=>add(lastReply,'ai'),250)}
+$('send').onclick=send;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+$('language').onchange=()=>{$('langLabel').textContent=$('language').selectedOptions[0].textContent};
+$('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){add('इस ब्राउज़र में Voice Recognition उपलब्ध नहीं है। Chrome में कोशिश करें।','ai');return}const r=new SR();r.lang=$('language').value;r.onresult=e=>{$('prompt').value=e.results[0][0].transcript;send()};r.onerror=()=>add('Voice input में समस्या आई। Microphone permission जाँचें।','ai');r.start()};
+$('speak').onclick=()=>{if(!('speechSynthesis'in window)){add('इस ब्राउज़र में आवाज़ उपलब्ध नहीं है।','ai');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastReply);u.lang=$('language').value;speechSynthesis.speak(u)};
+$('camera').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:true});$('video').srcObject=stream;$('cameraPanel').style.display='block'}catch(e){add('Camera नहीं खुला। Browser permission जाँचें।','ai')}};
+$('stopCamera').onclick=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('cameraPanel').style.display='none'};
+</script>
+</body>
+</html>
