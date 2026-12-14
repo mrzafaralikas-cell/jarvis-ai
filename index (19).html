@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JARVIS AI — BY ER ZAFAR ALI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #020814;
+      --bg-panel: rgba(5, 16, 36, 0.84);
+      --bg-card: rgba(7, 24, 52, 0.72);
+      --cyan: #00f3ff;
+      --cyan-soft: rgba(0, 243, 255, 0.25);
+      --blue: #0088ff;
+      --green: #00ff9d;
+      --amber: #ffb700;
+      --red: #ff3b5c;
+      --text-main: #e8f8ff;
+      --text-muted: #7da6cc;
+      --border-glow: rgba(0, 243, 255, 0.34);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 48% 42%, #08234a 0%, #030c1d 55%, #01040a 100%);
+      color: var(--text-main);
+      font-family: 'Rajdhani', sans-serif;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top HUD Header */
+    .hud-header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: rgba(3, 11, 26, 0.92);
+      border-bottom: 1px solid var(--border-glow);
+      box-shadow: 0 2px 20px rgba(0, 243, 255, 0.14);
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .core-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan), 0 0 24px var(--cyan);
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0, 243, 255, 0.55);
+    }
+
+    .brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 1.1px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pill-toggle {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 243, 255, 0.38);
+      background: rgba(5, 22, 46, 0.9);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill-toggle.active {
+      border-color: var(--cyan);
+      color: #02101e;
+      background: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 243, 255, 0.55);
+    }
+
+    /* Main 3-Column Workspace */
+    .workspace {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 215px 1fr 350px;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border-glow);
+      padding: 12px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      overflow-y: auto;
+    }
+
+    .user-card {
+      padding: 9px 10px;
+      border: 1px solid rgba(0, 243, 255, 0.28);
+      border-radius: 10px;
+      background: rgba(0, 243, 255, 0.06);
+      margin-bottom: 6px;
+    }
+
+    .user-card .label {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .user-card .name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background: rgba(0, 243, 255, 0.13);
+      border-color: rgba(0, 243, 255, 0.36);
+      color: var(--cyan);
+      box-shadow: inset 0 0 12px rgba(0, 243, 255, 0.12);
+    }
+
+    /* Center 3D Hologram Stage */
+    .holo-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px 12px;
+      overflow: hidden;
+    }
+
+    .telemetry-strip {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      color: rgba(0, 243, 255, 0.78);
+      letter-spacing: 1px;
+      pointer-events: none;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #holoCanvas {
+      width: 100%;
+      height: 100%;
+      max-width: 460px;
+      max-height: 440px;
+      display: block;
+    }
+
+    .subtitle-hud {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(4, 16, 36, 0.85);
+      border: 1px solid rgba(0, 243, 255, 0.32);
+      border-radius: 11px;
+      padding: 8px 13px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      margin-bottom: 8px;
+      box-shadow: 0 0 20px rgba(0, 119, 255, 0.2);
+    }
+
+    .subtitle-speaker {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      color: var(--cyan);
+      letter-spacing: 1.4px;
+      margin-bottom: 3px;
+    }
+
+    .subtitle-text {
+      font-size: 0.95rem;
+      line-height: 1.35;
+      color: #ffffff;
+      font-weight: 500;
+      max-height: 58px;
+      overflow-y: auto;
+    }
+
+    .voice-dock {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mic-orb {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--cyan);
+      background: radial-gradient(circle, rgba(0, 243, 255, 0.3) 0%, rgba(3, 18, 42, 0.96) 75%);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 243, 255, 0.45), inset 0 0 14px rgba(0, 243, 255, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .mic-orb:active { transform: scale(0.93); }
+
+    .mic-orb.listening {
+      border-color: var(--green);
+      color: var(--green);
+      background: radial-gradient(circle, rgba(0, 255, 157, 0.34) 0%, rgba(3, 28, 22, 0.96) 75%);
+      box-shadow: 0 0 28px rgba(0, 255, 157, 0.7);
+      animation: orbRipple 1.2s infinite;
+    }
+
+    @keyframes orbRipple {
+      0% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.55); }
+      70% { box-shadow: 0 0 0 16px rgba(0, 255, 157, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0); }
+    }
+
+    .dock-mini-btn {
+      padding: 7px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      background: rgba(5, 20, 44, 0.88);
+      color: var(--text-main);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.8px;
+      cursor: pointer;
+    }
+
+    .dock-mini-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Right Panel with Glowing Blue Heart Card (Like Video) */
+    .right-panel {
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border-glow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Glowing Blue Heart Status Box */
+    .heart-status-card {
+      margin: 10px 10px 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(4, 22, 52, 0.95), rgba(0, 68, 136, 0.32));
+      border: 1px solid rgba(0, 243, 255, 0.42);
+      box-shadow: 0 0 22px rgba(0, 243, 255, 0.16), inset 0 0 16px rgba(0, 243, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .heart-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: radial-gradient(circle, rgba(0, 243, 255, 0.22) 0%, rgba(2, 12, 30, 0.95) 80%);
+      border: 1px solid rgba(0, 243, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .neon-heart {
+      width: 34px;
+      height: 34px;
+      fill: #00e5ff;
+      filter: drop-shadow(0 0 8px #00f3ff) drop-shadow(0 0 16px #0088ff);
+      animation: heartIdle 2.2s infinite ease-in-out;
+      transition: fill 0.25s ease, filter 0.25s ease;
+    }
+
+    .neon-heart.active-beat {
+      animation: heartFastBeat 0.65s infinite ease-in-out;
+    }
+
+    .neon-heart.listening-mode {
+      fill: #00ff9d;
+      filter: drop-shadow(0 0 10px #00ff9d) drop-shadow(0 0 18px #00c875);
+      animation: heartFastBeat 0.85s infinite ease-in-out;
+    }
+
+    @keyframes heartIdle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    @keyframes heartFastBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.22); }
+      45% { transform: scale(1.04); }
+      65% { transform: scale(1.18); }
+    }
+
+    .heart-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .heart-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.6px;
+      text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+    }
+
+    .heart-sub {
+      font-size: 0.76rem;
+      color: var(--cyan);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .mini-wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+      margin-top: 5px;
+    }
+
+    .mini-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 3px;
+      background: var(--cyan);
+      box-shadow: 0 0 6px var(--cyan);
+      transition: height 0.08s ease;
+    }
+
+    .panel-header {
+      padding: 7px 12px;
+      border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    .chat-feed {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      line-height: 1.38;
+      word-wrap: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(0, 119, 255, 0.38), rgba(0, 243, 255, 0.24));
+      border: 1px solid rgba(0, 243, 255, 0.42);
+      color: #ffffff;
+    }
+
+    .msg.jarvis {
+      align-self: flex-start;
+      background: rgba(6, 22, 46, 0.92);
+      border: 1px solid rgba(0, 243, 255, 0.26);
+      color: var(--text-main);
+    }
+
+    .msg .meta {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.56rem;
+      color: var(--cyan);
+      margin-bottom: 2px;
+      letter-spacing: 0.8px;
+    }
+
+    .chat-input-bar {
+      padding: 9px;
+      border-top: 1px solid rgba(0, 243, 255, 0.24);
+      display: flex;
+      gap: 7px;
+      background: rgba(2, 10, 24, 0.96);
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      background: rgba(8, 26, 54, 0.85);
+      border: 1px solid rgba(0, 243, 255, 0.36);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #ffffff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .chat-input-bar input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px rgba(0, 243, 255, 0.28);
+    }
+
+    .send-btn {
+      background: var(--cyan);
+      color: #020914;
+      border: none;
+      border-radius: 8px;
+      padding: 0 13px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+
+    /* Sub-Modules */
+    .module-view {
+      display: none;
+      flex: 1;
+      padding: 12px;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .module-view.active { display: flex; }
+
+    .mod-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 243, 255, 0.26);
+      border-radius: 10px;
+      padding: 11px;
+    }
+
+    .mod-card h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .mod-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(2, 10, 24, 0.68);
+      padding: 7px 9px;
+      border-radius: 6px;
+      border-left: 3px solid var(--cyan);
+      font-size: 0.88rem;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--red);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 9px;
+      font-size: 0.88rem;
+    }
+
+    .slider-row input[type="range"] { accent-color: var(--cyan); }
+
+    /* Mobile Bottom Tabs */
+    .mobile-tabs {
+      display: none;
+      position: relative;
+      z-index: 20;
+      background: rgba(2, 10, 24, 0.97);
+      border-top: 1px solid var(--border-glow);
+    }
+
+    .mobile-tabs button {
+      flex: 1;
+      padding: 9px 5px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      cursor: pointer;
+    }
+
+    .mobile-tabs button.active {
+      color: var(--cyan);
+      background: rgba(0, 243, 255, 0.12);
+      border-top: 2px solid var(--cyan);
+    }
+
+    /* Mobile Portrait Optimization: Show Heart Card on HUD too! */
+    .mobile-heart-bar {
+      display: none;
+      width: 100%;
+      max-width: 520px;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .right-panel { display: none; border-left: none; }
+      .right-panel.mobile-show { display: flex; }
+      .holo-stage.mobile-hide { display: none; }
+      .mobile-tabs { display: flex; }
+      .mobile-heart-bar { display: block; }
+      .brand-title { font-size: 0.78rem; }
+      .brand-sub { font-size: 0.56rem; }
+      .pill-toggle { font-size: 0.54rem; padding: 4px 7px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top HUD Bar -->
+  <header class="hud-header">
+    <div class="brand-box">
+      <div class="core-dot"></div>
+      <div>
+        <div class="brand-title">JARVIS AI</div>
+        <div class="brand-sub">BY ER ZAFAR ALI • HOLOGRAPHIC CORE</div>
+      </div>
+    </div>
+    <div class="header-controls">
+      <button id="webSearchBtn" class="pill-toggle active" onclick="toggleWebSearch()">Web Search: On</button>
+      <button id="handsFreeBtn" class="pill-toggle" onclick="toggleHandsFree()">Hands-Free: Off</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Navigation Sidebar (Desktop/Landscape) -->
+    <aside class="sidebar">
+      <div class="user-card">
+        <div class="label">FOUNDER & COMMANDER</div>
+        <div class="name">ER ZAFAR ALI</div>
+      </div>
+      <button class="nav-item active" onclick="switchDesktopTab('chat', this)">🏠 Home & Live Chat</button>
+      <button class="nav-item" onclick="switchDesktopTab('memory', this)">🧠 Long-Term Memory</button>
+      <button class="nav-item" onclick="switchDesktopTab('reminders', this)">⏰ Reminders</button>
+      <button class="nav-item" onclick="switchDesktopTab('notes', this)">📝 Notes</button>
+      <button class="nav-item" onclick="switchDesktopTab('system', this)">📡 System Monitor</button>
+      <button class="nav-item" onclick="switchDesktopTab('settings', this)">⚙️ Settings</button>
+    </aside>
+
+    <!-- Center 3D Hologram Bust Stage -->
+    <section id="holoStage" class="holo-stage">
+      <div class="telemetry-strip">
+        <span>JARVIS HOLOGRAPHIC CORE</span>
+        <span id="clockHud">00:00:00</span>
+        <span>120Hz NEURAL</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="holoCanvas"></canvas>
+      </div>
+
+      <!-- Mobile Glowing Blue Heart Status Bar (Visible on Phone Screen too!) -->
+      <div class="mobile-heart-bar">
+        <div class="heart-status-card" style="margin:0;padding:8px 11px;">
+          <div class="heart-wrap" style="width:44px;height:44px;">
+            <svg id="mobileHeartSvg" class="neon-heart" style="width:28px;height:28px;" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <div class="heart-info">
+            <div class="heart-title" id="mobileHeartTitle">JARVIS Standby</div>
+            <div class="heart-sub" id="mobileHeartSub">Er Zafar Ali • Neural Link Active</div>
+            <div class="mini-wave" id="mobileMiniWave"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Subtitle HUD -->
+      <div class="subtitle-hud">
+        <div class="subtitle-speaker" id="subSpeaker">JARVIS AI • ER ZAFAR ALI</div>
+        <div class="subtitle-text" id="subText">Assalam-o-Alaikum Er Zafar Ali! Main JARVIS hoon. Mic dabayein ya Hands-Free on karein.</div>
+      </div>
+
+      <!-- Voice Controls -->
+      <div class="voice-dock">
+        <button class="dock-mini-btn" onclick="stopSpeaking()">STOP</button>
+        <button id="micOrb" class="mic-orb" onclick="toggleListening()" title="Talk to JARVIS">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+          </svg>
+        </button>
+        <button class="dock-mini-btn" onclick="openMobileTab('chat')">CHAT</button>
+      </div>
+    </section>
+
+    <!-- Right Panel with Glowing Blue Heart + Live Chat -->
+    <section id="rightPanel" class="right-panel">
+      <!-- Glowing Blue Heart Card (Exact Video Style) -->
+      <div class="heart-status-card">
+        <div class="heart-wrap">
+          <svg id="desktopHeartSvg" class="neon-heart" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div class="heart-info">
+          <div class="heart-title" id="desktopHeartTitle">JARVIS Standby</div>
+          <div class="heart-sub" id="desktopHeartSub">Hindi • Hinglish • English</div>
+          <div class="mini-wave" id="desktopMiniWave"></div>
+        </div>
+      </div>
+
+      <div class="panel-header">
+        <span id="rightPanelTitle">LIVE NEURAL FEED</span>
+        <button class="dock-mini-btn" style="padding:2px 8px;font-size:0.58rem;" onclick="clearChat()">CLEAR</button>
+      </div>
+
+      <!-- Chat Feed -->
+      <div id="view-chat" class="chat-feed">
+        <div class="msg jarvis">
+          <div class="meta">JARVIS AI</div>
+          Welcome back, Er Zafar Ali. Sabhi systems active hain. Aap Hindi, Hinglish ya English mein pooch sakte hain.
+        </div>
+      </div>
+
+      <!-- Long-Term Memory -->
+      <div id="view-memory" class="module-view">
+        <div class="mod-card">
+          <h4>LONG-TERM MEMORY</h4>
+          <div style="display:flex;gap:6px;margin-bottom:9px;">
+            <input id="memInput" type="text" placeholder="Nayi memory save karein..." style="flex:1;padding:7px;border-radius:6px;border:1px solid var(--border-glow);background:#030c1c;color:#fff;">
+            <button class="send-btn" onclick="addMemory()">ADD</button>
+          </div>
+          <ul id="memList" class="mod-list"></ul>
+        </div>
+      </div>
+
+      <!-- Reminders -->
+      <div id="view-reminders" class="module-view">
+        <div class="mod-card">
+          <h4>REMINDERS</h4>
+          <div style="display:flex;gap:6px;margin-bottom:9px;">
+            <input id="remInput" type="text" placeholder="Reminder likhein..." style="flex:1;padding:7px;border-radius:6px;border:1px solid var(--border-glow);background:#030c1c;color:#fff;">
+            <button class="send-btn" onclick="addReminder()">SAVE</button>
+          </div>
+          <ul id="remList" class="mod-list"></ul>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div id="view-notes" class="module-view">
+        <div class="mod-card">
+          <h4>QUICK NOTES</h4>
+          <div style="display:flex;gap:6px;margin-bottom:9px;">
+            <input id="noteInput" type="text" placeholder="Note likhein..." style="flex:1;padding:7px;border-radius:6px;border:1px solid var(--border-glow);background:#030c1c;color:#fff;">
+            <button class="send-btn" onclick="addNote()">SAVE</button>
+          </div>
+          <ul id="noteList" class="mod-list"></ul>
+        </div>
+      </div>
+
+      <!-- System Monitor -->
+      <div id="view-system" class="module-view">
+        <div class="mod-card">
+          <h4>SYSTEM MONITOR</h4>
+          <ul class="mod-list">
+            <li><span>AI Core</span><span style="color:var(--green);">ONLINE</span></li>
+            <li><span>Founder</span><span style="color:var(--cyan);">ER ZAFAR ALI</span></li>
+            <li><span>Academy</span><span style="color:var(--cyan);">ER ZAFAR ALI ACADEMY</span></li>
+            <li><span>Heart Pulse</span><span style="color:var(--cyan);">SYNCHRONIZED</span></li>
+            <li><span>Latency</span><span id="sysLatency">38 ms</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div id="view-settings" class="module-view">
+        <div class="mod-card">
+          <h4>VOICE & CORE SETTINGS</h4>
+          <div class="slider-row">
+            <label>Language:</label>
+            <select id="langSelect" style="padding:7px;border-radius:6px;background:#030c1c;color:#fff;border:1px solid var(--border-glow);">
+              <option value="hi-IN" selected>Hindi / Hinglish (India)</option>
+              <option value="en-IN">English (India)</option>
+              <option value="en-US">English (US)</option>
+            </select>
+          </div>
+          <div class="slider-row">
+            <label>Voice Speed: <span id="rateVal">1.0</span></label>
+            <input id="rateSlider" type="range" min="0.7" max="1.4" step="0.05" value="1.0" oninput="document.getElementById('rateVal').innerText=this.value">
+          </div>
+          <div class="slider-row">
+            <label>Voice Pitch: <span id="pitchVal">1.0</span></label>
+            <input id="pitchSlider" type="range" min="0.7" max="1.3" step="0.05" value="1.0" oninput="document.getElementById('pitchVal').innerText=this.value">
+          </div>
+          <button class="send-btn" style="padding:9px 14px;width:100%;" onclick="speakText('Namaste Er Zafar Ali, JARVIS system poori tarah taiyar hai.')">TEST JARVIS VOICE</button>
+        </div>
+      </div>
+
+      <!-- Text Input Bar -->
+      <div id="chatInputBar" class="chat-input-bar">
+        <input id="textInput" type="text" placeholder="Er Zafar Ali, type in Hindi, Hinglish, or English..." onkeydown="if(event.key==='Enter') sendTextQuery()" />
+        <button class="send-btn" onclick="sendTextQuery()">SEND</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Tabs -->
+  <nav class="mobile-tabs">
+    <button id="tab-hud" class="active" onclick="openMobileTab('hud')">HOLOGRAM</button>
+    <button id="tab-chat" onclick="openMobileTab('chat')">LIVE CHAT</button>
+    <button id="tab-memory" onclick="openMobileTab('memory')">MEMORY</button>
+    <button id="tab-settings" onclick="openMobileTab('settings')">SETTINGS</button>
+  </nav>
+
+  <script>
+    // ========= 1. CLOCK & HEART WAVEFORM =========
+    setInterval(() => {
+      const now = new Date();
+      document.getElementById('clockHud').innerText = now.toTimeString().split(' ')[0];
+    }, 1000);
+
+    function buildMiniWave(containerId) {
+      const el = document.getElementById(containerId);
+      const bars = [];
+      for (let i = 0; i < 18; i++) {
+        const b = document.createElement('div');
+        b.className = 'mini-bar';
+        el.appendChild(b);
+        bars.push(b);
+      }
+      return bars;
+    }
+
+    const desktopWaveBars = buildMiniWave('desktopMiniWave');
+    const mobileWaveBars = buildMiniWave('mobileMiniWave');
+
+    let aiMode = 'standby'; // standby | listening | thinking | speaking
+    let handsFree = false;
+    let webSearchOn = true;
+    let isListening = false;
+
+    setInterval(() => {
+      [desktopWaveBars, mobileWaveBars].forEach(group => {
+        group.forEach((bar, idx) => {
+          if (aiMode === 'speaking' || aiMode === 'listening') {
+            const boost = 1 - Math.abs(idx - 9) / 10;
+            const h = 4 + Math.random() * 13 * Math.max(0.25, boost);
+            bar.style.height = h + 'px';
+            bar.style.background = aiMode === 'listening' ? '#00ff9d' : '#00f3ff';
+          } else {
+            bar.style.height = '4px';
+            bar.style.background = 'rgba(0, 243, 255, 0.45)';
+          }
+        });
+      });
+    }, 85);
+
+    // ========= 2. 3D HOLOGRAPHIC HUMANOID BUST CANVAS (EXACT VIDEO STYLE) =========
+    const canvas = document.getElementById('holoCanvas');
+    const ctx = canvas.getContext('2d');
+    let angle = 0;
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const size = Math.min(rect.width, rect.height, 440);
+      canvas.width = size * window.devicePixelRatio;
+      canvas.height = size * window.devicePixelRatio;
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawHologram() {
+      const w = canvas.width / window.devicePixelRatio;
+      const h = canvas.height / window.devicePixelRatio;
+      const cx = w / 2;
+      const cy = h / 2;
+      const R = Math.min(w, h) * 0.38;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const primary = aiMode === 'listening' ? '#00ff9d' : (aiMode === 'thinking' ? '#ffb700' : '#00f3ff');
+      const pulse = (aiMode === 'speaking' || aiMode === 'listening') ? (1 + Math.sin(angle * 7) * 0.03) : 1;
+
+      // Ambient Cyan Backlight Aura
+      const aura = ctx.createRadialGradient(cx, cy - R * 0.05, R * 0.08, cx, cy, R * 1.35);
+      aura.addColorStop(0, aiMode === 'listening' ? 'rgba(0, 255, 157, 0.28)' : 'rgba(0, 243, 255, 0.30)');
+      aura.addColorStop(0.55, 'rgba(0, 128, 255, 0.10)');
+      aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.35, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Orbiting Outer Dotted HUD Ring (Like Video)
+      ctx.save();
+      ctx.rotate(angle * 0.35);
+      ctx.strokeStyle = 'rgba(0, 243, 255, 0.32)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 8]);
+      ctx.beginPath();
+      ctx.arc(0, 0, R * 1.15, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Orbiting Glowing Nodes on Ring
+      for (let i = 0; i < 4; i++) {
+        const a = (Math.PI / 2) * i;
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = primary;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * R * 1.15, Math.sin(a) * R * 1.15, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Inner Counter-Rotating Arc Ring
+      ctx.save();
+      ctx.rotate(-angle * 0.55);
+      ctx.strokeStyle = primary;
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([28, 18]);
+      ctx.beginPath();
+      ctx.arc(0, 0, R * 0.96, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Glowing Holographic Projector Disc Base (Bottom of Bust)
+      const baseY = R * 0.72;
+      const baseGrad = ctx.createRadialGradient(0, baseY, 4, 0, baseY, R * 0.85);
+      baseGrad.addColorStop(0, 'rgba(200, 255, 255, 0.85)');
+      baseGrad.addColorStop(0.35, 'rgba(0, 243, 255, 0.42)');
+      baseGrad.addColorStop(1, 'rgba(0, 119, 255, 0)');
+      ctx.fillStyle = baseGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, baseY, R * 0.85 * pulse, R * 0.16, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = primary;
+      ctx.globalAlpha = 0.75;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(0, baseY, R * 0.78 * pulse, R * 0.14, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 3D Holographic Humanoid Bust Silhouette (Head + Shoulders + Flowing Hair/Contours)
+      const sway = Math.sin(angle * 0.9) * 4;
+      ctx.save();
+      ctx.translate(sway, 0);
+      ctx.scale(pulse, pulse);
+
+      // Outer Translucent Hologram Body/Hair Hood
+      const bustGrad = ctx.createLinearGradient(0, -R * 0.75, 0, baseY);
+      bustGrad.addColorStop(0, 'rgba(160, 250, 255, 0.46)');
+      bustGrad.addColorStop(0.5, 'rgba(0, 210, 255, 0.28)');
+      bustGrad.addColorStop(1, 'rgba(0, 140, 255, 0.42)');
+
+      ctx.fillStyle = bustGrad;
+      ctx.strokeStyle = '#9efcff';
+      ctx.lineWidth = 1.6;
+      ctx.shadowColor = primary;
+      ctx.shadowBlur = 16;
+
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.58, baseY - 4);
+      ctx.bezierCurveTo(-R * 0.62, R * 0.25, -R * 0.52, -R * 0.55, 0, -R * 0.68);
+      ctx.bezierCurveTo(R * 0.52, -R * 0.55, R * 0.62, R * 0.25, R * 0.58, baseY - 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Inner Face & Shoulders Sculpted Contour
+      ctx.fillStyle = 'rgba(0, 243, 255, 0.22)';
+      ctx.beginPath();
+      // Face oval
+      ctx.ellipse(0, -R * 0.24, R * 0.24, R * 0.31, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Shoulders / Collarbone lines
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.48, baseY - 6);
+      ctx.quadraticCurveTo(-R * 0.36, R * 0.22, -R * 0.12, R * 0.12);
+      ctx.lineTo(R * 0.12, R * 0.12);
+      ctx.quadraticCurveTo(R * 0.36, R * 0.22, R * 0.48, baseY - 6);
+      ctx.stroke();
+
+      // Holographic Horizontal Scan Lines across Bust
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(200, 255, 255, 0.22)';
+      ctx.lineWidth = 1;
+      for (let y = -R * 0.62; y < baseY - 8; y += 7) {
+        const halfW = R * 0.52 * Math.sin(((y + R * 0.7) / (R * 1.45)) * Math.PI);
+        if (halfW > 4) {
+          ctx.beginPath();
+          ctx.moveTo(-halfW, y);
+          ctx.lineTo(halfW, y);
+          ctx.stroke();
+        }
+      }
+
+      // Glowing Holographic Eyes
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = '#ffffff';
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.ellipse(-R * 0.09, -R * 0.27, 5.5, 2.6, 0, 0, Math.PI * 2);
+      ctx.ellipse(R * 0.09, -R * 0.27, 5.5, 2.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Animated Mouth/Voice Core Line when Speaking
+      if (aiMode === 'speaking') {
+        const mouthW = 8 + Math.abs(Math.sin(angle * 14)) * 10;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-mouthW, -R * 0.10);
+        ctx.lineTo(mouthW, -R * 0.10);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+
+      // Side Telemetry Pointer Lines (Like Video HUD Callouts)
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(0, 243, 255, 0.42)';
+      ctx.fillStyle = 'rgba(0, 243, 255, 0.78)';
+      ctx.font = '600 9px Orbitron, sans-serif';
+      ctx.lineWidth = 1;
+
+      // Left callout
+      ctx.beginPath();
+      ctx.moveTo(-R * 0.45, -R * 0.22);
+      ctx.lineTo(-R * 0.85, -R * 0.35);
+      ctx.lineTo(-R * 1.15, -R * 0.35);
+      ctx.stroke();
+      ctx.fillText('NEURAL AI', -R * 1.15, -R * 0.39);
+
+      // Right callout
+      ctx.beginPath();
+      ctx.moveTo(R * 0.45, R * 0.15);
+      ctx.lineTo(R * 0.85, R * 0.05);
+      ctx.lineTo(R * 1.15, R * 0.05);
+      ctx.stroke();
+      ctx.fillText('VOICE SYNC', R * 0.72, R * 0.01);
+
+      ctx.restore();
+
+      angle += 0.03;
+      requestAnimationFrame(drawHologram);
+    }
+    drawHologram();
+
+    // ========= 3. HEART PULSE & STATUS UPDATER =========
+    function setStatus(mode, titleText, subText) {
+      aiMode = mode;
+
+      const dHeart = document.getElementById('desktopHeartSvg');
+      const mHeart = document.getElementById('mobileHeartSvg');
+
+      [dHeart, mHeart].forEach(h => {
+        h.classList.remove('active-beat', 'listening-mode');
+        if (mode === 'speaking') h.classList.add('active-beat');
+        if (mode === 'listening') h.classList.add('listening-mode');
+      });
+
+      document.getElementById('desktopHeartTitle').innerText = titleText;
+      document.getElementById('mobileHeartTitle').innerText = titleText;
+      if (subText) {
+        document.getElementById('desktopHeartSub').innerText = subText;
+        document.getElementById('mobileHeartSub').innerText = subText;
+      }
+
+      const orb = document.getElementById('micOrb');
+      if (mode === 'listening') orb.classList.add('listening');
+      else orb.classList.remove('listening');
+    }
+
+    function toggleHandsFree() {
+      handsFree = !handsFree;
+      const btn = document.getElementById('handsFreeBtn');
+      btn.classList.toggle('active', handsFree);
+      btn.innerText = handsFree ? 'Hands-Free: On' : 'Hands-Free: Off';
+      if (handsFree && !isListening) startListening();
+    }
+
+    function toggleWebSearch() {
+      webSearchOn = !webSearchOn;
+      const btn = document.getElementById('webSearchBtn');
+      btn.classList.toggle('active', webSearchOn);
+      btn.innerText = webSearchOn ? 'Web Search: On' : 'Web Search: Off';
+    }
+
+    function openMobileTab(tab) {
+      document.querySelectorAll('.mobile-tabs button').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('tab-' + tab);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const holoStage = document.getElementById('holoStage');
+      const rightPanel = document.getElementById('rightPanel');
+
+      if (tab === 'hud') {
+        holoStage.classList.remove('mobile-hide');
+        rightPanel.classList.remove('mobile-show');
+      } else {
+        holoStage.classList.add('mobile-hide');
+        rightPanel.classList.add('mobile-show');
+        showSubView(tab);
+      }
+    }
+
+    function switchDesktopTab(tab, el) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (el) el.classList.add('active');
+      showSubView(tab);
+    }
+
+    function showSubView(tab) {
+      const titles = {
+        chat: 'LIVE NEURAL FEED',
+        memory: 'LONG-TERM MEMORY',
+        reminders: 'REMINDERS',
+        notes: 'QUICK NOTES',
+        system: 'SYSTEM MONITOR',
+        settings: 'VOICE & CORE SETTINGS'
+      };
+      document.getElementById('rightPanelTitle').innerText = titles[tab] || 'JARVIS CORE';
+
+      document.getElementById('view-chat').style.display = tab === 'chat' ? 'flex' : 'none';
+      document.getElementById('chatInputBar').style.display = tab === 'chat' ? 'flex' : 'none';
+
+      ['memory', 'reminders', 'notes', 'system', 'settings'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('active', v === tab);
+      });
+    }
+
+    function appendMessage(sender, text) {
+      const feed = document.getElementById('view-chat');
+      const div = document.createElement('div');
+      div.className = 'msg ' + (sender === 'user' ? 'user' : 'jarvis');
+      div.innerHTML = `<div class="meta">${sender === 'user' ? 'ER ZAFAR ALI' : 'JARVIS AI'}</div>${escapeHtml(text)}`;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+
+      document.getElementById('subSpeaker').innerText = sender === 'user' ? 'ER ZAFAR ALI' : 'JARVIS NEURAL CORE';
+      document.getElementById('subText').innerText = text;
+    }
+
+    function clearChat() { document.getElementById('view-chat').innerHTML = ''; }
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    // ========= 4. MEMORY, REMINDERS & NOTES =========
+    let memories = JSON.parse(localStorage.getItem('jarvis_memories') || '["Founder ka naam Er Zafar Ali hai.","Er Zafar Ali Academy ka mission Nishulk Shiksha Seva hai."]');
+    let reminders = JSON.parse(localStorage.getItem('jarvis_reminders') || '["JARVIS AI app ko live test karna"]');
+    let notes = JSON.parse(localStorage.getItem('jarvis_notes') || '["Holographic Core v2.0 active"]');
+
+    function renderLists() {
+      document.getElementById('memList').innerHTML = memories.map((m, i) => `<li><span>${escapeHtml(m)}</span><button class="del-btn" onclick="delMemory(${i})">✕</button></li>`).join('');
+      localStorage.setItem('jarvis_memories', JSON.stringify(memories));
+
+      document.getElementById('remList').innerHTML = reminders.map((r, i) => `<li><span>${escapeHtml(r)}</span><button class="del-btn" onclick="delReminder(${i})">✓</button></li>`).join('');
+      localStorage.setItem('jarvis_reminders', JSON.stringify(reminders));
+
+      document.getElementById('noteList').innerHTML = notes.map((n, i) => `<li><span>${escapeHtml(n)}</span><button class="del-btn" onclick="delNote(${i})">✕</button></li>`).join('');
+      localStorage.setItem('jarvis_notes', JSON.stringify(notes));
+    }
+
+    function addMemory() { const i = document.getElementById('memInput'); if (i.value.trim()) { memories.push(i.value.trim()); i.value = ''; renderLists(); } }
+    function delMemory(idx) { memories.splice(idx, 1); renderLists(); }
+    function addReminder() { const i = document.getElementById('remInput'); if (i.value.trim()) { reminders.push(i.value.trim()); i.value = ''; renderLists(); } }
+    function delReminder(idx) { reminders.splice(idx, 1); renderLists(); }
+    function addNote() { const i = document.getElementById('noteInput'); if (i.value.trim()) { notes.push(i.value.trim()); i.value = ''; renderLists(); } }
+    function delNote(idx) { notes.splice(idx, 1); renderLists(); }
+    renderLists();
+
+    // ========= 5. VOICE RECOGNITION & NEURAL AI =========
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+
+      recognition.onstart = () => {
+        isListening = true;
+        setStatus('listening', 'JARVIS Is Listening', 'Sun raha hoon Er Zafar Ali...');
+      };
+
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        isListening = false;
+        processUserQuery(transcript);
+      };
+
+      recognition.onerror = () => {
+        isListening = false;
+        setStatus('standby', 'JARVIS Standby', 'Hindi • Hinglish • English');
+        if (handsFree) setTimeout(() => { if (handsFree && !isListening) startListening(); }, 1100);
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        if (aiMode === 'listening') setStatus('standby', 'JARVIS Standby', 'Hindi • Hinglish • English');
+      };
+    }
+
+    function startListening() {
+      if (!recognition) {
+        alert('Mic support ke liye Chrome browser ya Android app use karein.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      recognition.lang = document.getElementById('langSelect').value || 'hi-IN';
+      try { recognition.start(); } catch (e) {}
+    }
+
+    function toggleListening() {
+      if (isListening) {
+        recognition.stop();
+        isListening = false;
+        setStatus('standby', 'JARVIS Standby', 'Hindi • Hinglish • English');
+      } else {
+        startListening();
+      }
+    }
+
+    function sendTextQuery() {
+      const inp = document.getElementById('textInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      processUserQuery(txt);
+    }
+
+    async function processUserQuery(query) {
+      appendMessage('user', query);
+      setStatus('thinking', 'JARVIS Thinking...', 'Neural Core processing...');
+      const t0 = Date.now();
+
+      try {
+        const memContext = memories.join(' | ');
+        const prompt = `You are JARVIS AI created by Er Zafar Ali. Address the user respectfully as Er Zafar Ali. Reply concisely in 1-2 natural sentences in the same language (Hindi, Hinglish, or English) as the user. Saved memory: [${memContext}]. User says: ${query}`;
+        const res = await fetch('https://text.pollinations.ai/' + encodeURIComponent(prompt));
+        if (!res.ok) throw new Error('Network error');
+        const reply = (await res.text()).trim();
+        document.getElementById('sysLatency').innerText = (Date.now() - t0) + ' ms';
+        appendMessage('jarvis', reply);
+        speakText(reply);
+      } catch (err) {
+        const fallback = getSmartFallback(query);
+        appendMessage('jarvis', fallback);
+        speakText(fallback);
+      }
+    }
+
+    function getSmartFallback(q) {
+      const s = q.toLowerCase();
+      if (s.includes('naam') || s.includes('who are you') || s.includes('kaun ho')) {
+        return 'Main JARVIS AI hoon, jise Er Zafar Ali ne banaya hai. Bataiye main aapki kya madad kar sakta hoon?';
+      }
+      if (s.includes('time') || s.includes('samay') || s.includes('baje')) {
+        return 'Abhi samay ho raha hai ' + new Date().toLocaleTimeString('hi-IN', { hour: '2-digit', minute: '2-digit' }) + '.';
+      }
+      return 'Ji Er Zafar Ali, main aapki baat samajh gaya hoon. Aapka command process ho raha hai.';
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        setStatus('standby', 'JARVIS Standby', 'Hindi • Hinglish • English');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = document.getElementById('langSelect').value || 'hi-IN';
+      utter.rate = parseFloat(document.getElementById('rateSlider').value) || 1.0;
+      utter.pitch = parseFloat(document.getElementById('pitchSlider').value) || 1.0;
+
+      const voices = window.speechSynthesis.getVoices();
+      const match = voices.find(v => v.lang.includes('hi')) || voices.find(v => v.lang.includes('en-IN'));
+      if (match) utter.voice = match;
+
+      utter.onstart = () => setStatus('speaking', 'JARVIS Is Speaking', 'Voice synthesis active...');
+      utter.onend = () => {
+        setStatus('standby', 'JARVIS Standby', 'Hindi • Hinglish • English');
+        if (handsFree) setTimeout(() => { if (handsFree) startListening(); }, 550);
+      };
+      utter.onerror = () => setStatus('standby', 'JARVIS Standby', 'Hindi • Hinglish • English');
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeaking() {
+      window.speechSynthesis.cancel();
+      setStatus('standby', 'JARVIS Standby', 'Hindi • Hinglish • English');
+    }
+
+    window.speechSynthesis.onvoiceschanged = () => {};
+  </script>
+</body>
+</html>
